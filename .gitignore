@@ -1,0 +1,15 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Dataset EMNIST descargado automáticamente por torchvision (~560 MB)
+data/
+
+# Feedback temporal de pruebas locales (mantener carpeta vacía si se desea)
+user_feedback/images/*.png
+user_feedback/feedback.json
+user_feedback/retrain_history.json
+
+# Pesos de respaldo opcionales (si pesan demasiado para git, usar train.py)
+models/*_base.pt
