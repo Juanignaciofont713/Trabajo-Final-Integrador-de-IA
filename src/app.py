@@ -59,8 +59,8 @@ class LetterRecognizerApp(tk.Tk):
         ensure_directories()
 
         self.title("TFI Inteligencia Artificial · Reconocedor de Letras Manuscritas (A–Z)")
-        self.geometry("1020x780")
-        self.minsize(920, 700)
+        self.geometry("1120x780")
+        self.minsize(1060, 720)
         self.configure(bg=BG_MAIN)
 
         self.device = get_device()
@@ -407,8 +407,8 @@ class LetterRecognizerApp(tk.Tk):
             pady=14,
         )
         top_card.grid(row=0, column=0, sticky="nsew", pady=(0, 12))
-        top_card.columnconfigure(0, weight=3)
-        top_card.columnconfigure(1, weight=2)
+        top_card.columnconfigure(0, weight=3, minsize=340)
+        top_card.columnconfigure(1, weight=2, minsize=210)
 
         # Columna resultado + Top 3
         pred_frame = tk.Frame(top_card, bg=BG_CARD)
@@ -487,7 +487,7 @@ class LetterRecognizerApp(tk.Tk):
             )
             lbl_l.pack(side="left")
 
-            bar = tk.Canvas(row, height=18, bg="#E2E8F0", highlightthickness=0)
+            bar = tk.Canvas(row, width=170, height=18, bg="#E2E8F0", highlightthickness=0)
             bar.pack(side="left", fill="x", expand=True, padx=6)
             bar.bar_color = bar_colors[rank]  # type: ignore[attr-defined]
 
