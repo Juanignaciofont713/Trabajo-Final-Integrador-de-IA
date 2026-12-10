@@ -15,10 +15,13 @@ from .config import (
     CANVAS_SIZE,
     CLASSES,
     DEFAULT_BRUSH_RADIUS,
+    DEFAULT_WORD_BRUSH_RADIUS,
     IMAGE_SIZE,
     METRICS_JSON,
     MODEL_LABELS,
     MODEL_PATHS,
+    WORD_CANVAS_HEIGHT,
+    WORD_CANVAS_WIDTH,
     ensure_directories,
 )
 from .dataset import get_random_test_sample
@@ -28,13 +31,15 @@ from .feedback import (
     retrain_with_feedback,
     save_correction,
 )
-from .models import get_device, load_checkpoint, predict_array
+from .models import get_device, load_checkpoint, predict_array, predict_word_segments
 from .preprocessing import (
     EmptyDrawingError,
     InvalidImageError,
     array_to_pil_28x28,
     preprocess_image_file,
     preprocess_pil_image,
+    segment_word_image_file,
+    segment_word_pil_image,
 )
 
 # Paleta de colores limpia y legible
@@ -58,9 +63,9 @@ class LetterRecognizerApp(tk.Tk):
         super().__init__()
         ensure_directories()
 
-        self.title("TFI Inteligencia Artificial · Reconocedor de Letras Manuscritas (A–Z)")
-        self.geometry("1120x780")
-        self.minsize(1060, 720)
+        self.title("TFI Inteligencia Artificial · Reconocedor de Letras y Palabras (A–Z)")
+        self.geometry("1320x950")
+        self.minsize(1260, 880)
         self.configure(bg=BG_MAIN)
 
         self.device = get_device()
@@ -87,6 +92,18 @@ class LetterRecognizerApp(tk.Tk):
         self.last_pred_conf: float = 0.0
         self.last_top3: list[tuple[str, float]] = []
         self._is_retraining = False
+
+        # Estado de la pestaña 2: Reconocer Palabra Completa (segmentación)
+        self.word_brush_radius = tk.IntVar(value=DEFAULT_WORD_BRUSH_RADIUS)
+        self.full_word_result_var = tk.StringVar(value="")
+        self.full_word_meta_var = tk.StringVar(value="Escribí una palabra en imprenta y presioná Reconocer palabra.")
+        self.pil_word_canvas = Image.new("L", (WORD_CANVAS_WIDTH, WORD_CANVAS_HEIGHT), color=0)
+        self.pil_word_draw = ImageDraw.Draw(self.pil_word_canvas)
+        self._word_last_xy: tuple[int, int] | None = None
+        self._word_bg_photo: ImageTk.PhotoImage | None = None
+        self._seg_preview_photos: list[ImageTk.PhotoImage] = []
+        self.last_word_segments: list[dict[str, Any]] | None = None
+        self.last_word_chars: list[dict[str, Any]] = []
 
         self._configure_styles()
         self._load_available_models()
@@ -123,6 +140,19 @@ class LetterRecognizerApp(tk.Tk):
         style.configure("Card.TFrame", background=BG_CARD)
         style.configure("TCheckbutton", background=BG_CARD, foreground=TEXT_PRIMARY, font=("Segoe UI", 10))
         style.configure("TRadiobutton", background=BG_HEADER, foreground="#F8FAFC", font=("Segoe UI", 10, "bold"))
+        style.configure("TNotebook", background=BG_MAIN, borderwidth=0)
+        style.configure(
+            "TNotebook.Tab",
+            background="#E2E8F0",
+            foreground=TEXT_MUTED,
+            padding=(16, 7),
+            font=("Segoe UI", 10, "bold"),
+        )
+        style.map(
+            "TNotebook.Tab",
+            background=[("selected", BG_CARD)],
+            foreground=[("selected", ACCENT_BLUE_DARK)],
+        )
 
     def _load_metrics_json(self) -> dict[str, Any]:
         if not METRICS_JSON.exists():
@@ -159,15 +189,28 @@ class LetterRecognizerApp(tk.Tk):
     def _build_ui(self) -> None:
         self._build_header()
 
-        main_container = tk.Frame(self, bg=BG_MAIN)
-        main_container.pack(fill="both", expand=True, padx=16, pady=(12, 8))
+        self.notebook = ttk.Notebook(self)
+        self.notebook.pack(fill="both", expand=True, padx=14, pady=(8, 6))
+
+        # Pestaña 1: Reconocimiento de letra individual + Modo Palabra secuencial
+        self.tab_letter = tk.Frame(self.notebook, bg=BG_MAIN)
+        self.notebook.add(self.tab_letter, text="  Reconocer Letra (A–Z)  ")
+
+        main_container = tk.Frame(self.tab_letter, bg=BG_MAIN)
+        main_container.pack(fill="both", expand=True, padx=4, pady=(10, 8))
         main_container.columnconfigure(0, weight=0)
         main_container.columnconfigure(1, weight=1)
         main_container.rowconfigure(0, weight=1)
 
         self._build_left_panel(main_container)
         self._build_right_panel(main_container)
-        self._build_word_panel()
+        self._build_word_panel(self.tab_letter)
+
+        # Pestaña 2: Reconocimiento de palabra completa mediante segmentación
+        self.tab_full_word = tk.Frame(self.notebook, bg=BG_MAIN)
+        self.notebook.add(self.tab_full_word, text="  Reconocer Palabra Completa (Segmentación)  ")
+        self._build_full_word_tab(self.tab_full_word)
+
         self._build_status_bar()
 
     def _build_header(self) -> None:
@@ -307,15 +350,15 @@ class LetterRecognizerApp(tk.Tk):
         ).pack(side="left")
         tk.Scale(
             brush_row,
-            from_=6,
-            to=18,
+            from_=8,
+            to=24,
             orient="horizontal",
             variable=self.brush_radius,
             bg=BG_CARD,
             fg=TEXT_PRIMARY,
             highlightthickness=0,
             troughcolor="#E2E8F0",
-            length=150,
+            length=180,
             showvalue=True,
         ).pack(side="right")
 
@@ -619,16 +662,16 @@ class LetterRecognizerApp(tk.Tk):
         )
         self.btn_restore.pack(side="right")
 
-    def _build_word_panel(self) -> None:
+    def _build_word_panel(self, parent: tk.Widget) -> None:
         card = tk.Frame(
-            self,
+            parent,
             bg=BG_CARD,
             highlightbackground=BORDER_COLOR,
             highlightthickness=1,
             padx=16,
-            pady=12,
+            pady=10,
         )
-        card.pack(fill="x", padx=16, pady=(0, 8))
+        card.pack(fill="x", padx=4, pady=(0, 6))
 
         top_row = tk.Frame(card, bg=BG_CARD)
         top_row.pack(fill="x", pady=(0, 8))
@@ -691,6 +734,283 @@ class LetterRecognizerApp(tk.Tk):
                 cursor="hand2",
             ).pack(side="left", padx=2)
 
+    def _build_full_word_tab(self, parent: tk.Widget) -> None:
+        """Construye la pestaña de reconocimiento de palabras completas por segmentación."""
+        # Tarjeta superior: lienzo ancho 960x240 + controles
+        draw_card = tk.Frame(
+            parent,
+            bg=BG_CARD,
+            highlightbackground=BORDER_COLOR,
+            highlightthickness=1,
+            padx=16,
+            pady=12,
+        )
+        draw_card.pack(fill="x", padx=4, pady=(10, 8))
+
+        hdr = tk.Frame(draw_card, bg=BG_CARD)
+        hdr.pack(fill="x", pady=(0, 6))
+        tk.Label(
+            hdr,
+            text="1. Escribí una palabra completa en imprenta (letras separadas)",
+            bg=BG_CARD,
+            fg=TEXT_PRIMARY,
+            font=("Segoe UI", 12, "bold"),
+        ).pack(side="left")
+        tk.Label(
+            hdr,
+            text="Usa tu misma red CNN/MLP segmentando cada carácter automáticamente",
+            bg="#EFF6FF",
+            fg=ACCENT_BLUE_DARK,
+            font=("Segoe UI", 9, "bold"),
+            padx=8,
+            pady=2,
+        ).pack(side="right")
+
+        tk.Label(
+            draw_card,
+            text="Consejo: dejá una pequeña separación entre letras (sin que se toquen) y un espacio más ancho entre palabras.",
+            bg=BG_CARD,
+            fg=TEXT_MUTED,
+            font=("Segoe UI", 9),
+        ).pack(anchor="w", pady=(0, 8))
+
+        canvas_wrap = tk.Frame(draw_card, bg="#0F172A", padx=2, pady=2)
+        canvas_wrap.pack(anchor="center", pady=(0, 10))
+
+        self.word_draw_canvas = tk.Canvas(
+            canvas_wrap,
+            width=WORD_CANVAS_WIDTH,
+            height=WORD_CANVAS_HEIGHT,
+            bg="#000000",
+            cursor="crosshair",
+            highlightthickness=0,
+        )
+        self.word_draw_canvas.pack()
+        self.word_draw_canvas.bind("<Button-1>", self._on_word_draw_start)
+        self.word_draw_canvas.bind("<B1-Motion>", self._on_word_draw_move)
+        self.word_draw_canvas.bind("<ButtonRelease-1>", self._on_word_draw_end)
+
+        ctrl_row = tk.Frame(draw_card, bg=BG_CARD)
+        ctrl_row.pack(fill="x")
+
+        self.btn_word_recognize = tk.Button(
+            ctrl_row,
+            text="Reconocer palabra  (Enter)",
+            command=self.recognize_full_word,
+            bg=ACCENT_BLUE,
+            fg="#FFFFFF",
+            activebackground=ACCENT_BLUE_DARK,
+            activeforeground="#FFFFFF",
+            font=("Segoe UI", 10, "bold"),
+            relief="flat",
+            padx=18,
+            pady=8,
+            cursor="hand2",
+        )
+        self.btn_word_recognize.pack(side="left", padx=(0, 8))
+
+        self.btn_word_clear = tk.Button(
+            ctrl_row,
+            text="Borrar lienzo",
+            command=self.clear_full_word_canvas,
+            bg="#E2E8F0",
+            fg=TEXT_PRIMARY,
+            activebackground="#CBD5E1",
+            font=("Segoe UI", 10, "bold"),
+            relief="flat",
+            padx=14,
+            pady=8,
+            cursor="hand2",
+        )
+        self.btn_word_clear.pack(side="left", padx=(0, 8))
+
+        self.btn_word_load = tk.Button(
+            ctrl_row,
+            text="Cargar imagen de palabra...",
+            command=self.load_word_image_from_file,
+            bg="#F8FAFC",
+            fg=TEXT_PRIMARY,
+            activebackground="#E2E8F0",
+            font=("Segoe UI", 9, "bold"),
+            relief="solid",
+            bd=1,
+            padx=12,
+            pady=7,
+            cursor="hand2",
+        )
+        self.btn_word_load.pack(side="left", padx=(0, 16))
+
+        tk.Scale(
+            ctrl_row,
+            from_=6,
+            to=18,
+            orient="horizontal",
+            variable=self.word_brush_radius,
+            bg=BG_CARD,
+            fg=TEXT_PRIMARY,
+            highlightthickness=0,
+            troughcolor="#E2E8F0",
+            length=150,
+            showvalue=True,
+        ).pack(side="right")
+        tk.Label(
+            ctrl_row,
+            text="Grosor del trazo:",
+            bg=BG_CARD,
+            fg=TEXT_MUTED,
+            font=("Segoe UI", 9),
+        ).pack(side="right", padx=(0, 6))
+
+        # Tarjeta inferior: Palabra reconocida + tira de caracteres segmentados 28x28
+        res_card = tk.Frame(
+            parent,
+            bg=BG_CARD,
+            highlightbackground=BORDER_COLOR,
+            highlightthickness=1,
+            padx=16,
+            pady=12,
+        )
+        res_card.pack(fill="both", expand=True, padx=4, pady=(0, 6))
+
+        res_top = tk.Frame(res_card, bg=BG_CARD)
+        res_top.pack(fill="x", pady=(0, 8))
+
+        tk.Label(
+            res_top,
+            text="2. Palabra reconocida",
+            bg=BG_CARD,
+            fg=TEXT_PRIMARY,
+            font=("Segoe UI", 11, "bold"),
+        ).pack(side="left")
+
+        tk.Label(
+            res_top,
+            textvariable=self.full_word_meta_var,
+            bg=BG_CARD,
+            fg=TEXT_MUTED,
+            font=("Segoe UI", 9),
+        ).pack(side="right")
+
+        out_row = tk.Frame(res_card, bg=BG_CARD)
+        out_row.pack(fill="x", pady=(0, 10))
+
+        self.full_word_entry = tk.Entry(
+            out_row,
+            textvariable=self.full_word_result_var,
+            font=("Consolas", 22, "bold"),
+            bg="#F8FAFC",
+            fg=ACCENT_BLUE_DARK,
+            relief="solid",
+            bd=1,
+            state="readonly",
+            readonlybackground="#F8FAFC",
+        )
+        self.full_word_entry.pack(side="left", fill="x", expand=True, padx=(0, 10), ipady=5)
+
+        tk.Button(
+            out_row,
+            text="Copiar resultado",
+            command=self.copy_full_word_result,
+            bg="#F1F5F9",
+            fg=TEXT_PRIMARY,
+            activebackground="#E2E8F0",
+            font=("Segoe UI", 9, "bold"),
+            relief="solid",
+            bd=1,
+            padx=12,
+            pady=8,
+            cursor="hand2",
+        ).pack(side="right")
+
+        tk.Label(
+            res_card,
+            text="Caracteres segmentados tal como ingresan a la red (28×28 px · clic en una letra para corregirla):",
+            bg=BG_CARD,
+            fg=TEXT_MUTED,
+            font=("Segoe UI", 9, "bold"),
+        ).pack(anchor="w", pady=(0, 4))
+
+        strip_outer = tk.Frame(res_card, bg="#F8FAFC", highlightbackground="#E2E8F0", highlightthickness=1)
+        strip_outer.pack(fill="both", expand=True)
+
+        self.seg_canvas = tk.Canvas(strip_outer, bg="#F8FAFC", height=112, highlightthickness=0)
+        self.seg_scrollbar = ttk.Scrollbar(strip_outer, orient="horizontal", command=self.seg_canvas.xview)
+        self.seg_canvas.configure(xscrollcommand=self.seg_scrollbar.set)
+
+        self.seg_scrollbar.pack(side="bottom", fill="x")
+        self.seg_canvas.pack(side="top", fill="both", expand=True)
+
+        self.seg_inner = tk.Frame(self.seg_canvas, bg="#F8FAFC")
+        self.seg_canvas.create_window((0, 0), window=self.seg_inner, anchor="nw")
+        self.seg_inner.bind(
+            "<Configure>",
+            lambda _e: self.seg_canvas.configure(scrollregion=self.seg_canvas.bbox("all")),
+        )
+        self._render_empty_segment_strip()
+
+        # Barra de corrección y reentrenamiento en la pestaña de palabra completa
+        fb_word_row = tk.Frame(res_card, bg=BG_CARD)
+        fb_word_row.pack(fill="x", pady=(8, 0))
+
+        self.btn_word_wrong = tk.Button(
+            fb_word_row,
+            text="La red se equivocó (Corregir palabra)",
+            command=self.open_word_correction_dialog,
+            bg=ACCENT_RED,
+            fg="#FFFFFF",
+            activebackground="#B91C1C",
+            activeforeground="#FFFFFF",
+            font=("Segoe UI", 9, "bold"),
+            relief="flat",
+            padx=12,
+            pady=6,
+            cursor="hand2",
+        )
+        self.btn_word_wrong.pack(side="left", padx=(0, 8))
+
+        self.btn_word_retrain = tk.Button(
+            fb_word_row,
+            text="Reentrenar y medir mejora",
+            command=self.start_retraining,
+            bg=ACCENT_GREEN,
+            fg="#FFFFFF",
+            activebackground="#047857",
+            activeforeground="#FFFFFF",
+            font=("Segoe UI", 9, "bold"),
+            relief="flat",
+            padx=12,
+            pady=6,
+            cursor="hand2",
+        )
+        self.btn_word_retrain.pack(side="left", padx=(0, 8))
+
+        self.lbl_word_fb_count = tk.Label(
+            fb_word_row,
+            text="Correcciones guardadas: 0",
+            bg="#EFF6FF",
+            fg=ACCENT_BLUE_DARK,
+            font=("Segoe UI", 9, "bold"),
+            padx=8,
+            pady=4,
+        )
+        self.lbl_word_fb_count.pack(side="left", padx=(4, 0))
+
+        self.btn_word_restore = tk.Button(
+            fb_word_row,
+            text="Restaurar base",
+            command=self.restore_original_weights,
+            bg="#F1F5F9",
+            fg=TEXT_MUTED,
+            activebackground="#E2E8F0",
+            font=("Segoe UI", 9),
+            relief="solid",
+            bd=1,
+            padx=10,
+            pady=5,
+            cursor="hand2",
+        )
+        self.btn_word_restore.pack(side="right")
+
     def _build_status_bar(self) -> None:
         bar = tk.Frame(self, bg="#E2E8F0", height=28)
         bar.pack(fill="x", side="bottom")
@@ -716,10 +1036,16 @@ class LetterRecognizerApp(tk.Tk):
             padx=12,
         ).pack(side="right")
 
+    def _is_word_tab_active(self) -> bool:
+        try:
+            return self.notebook.index(self.notebook.select()) == 1
+        except Exception:
+            return False
+
     def _bind_shortcuts(self) -> None:
-        self.bind("<Return>", lambda _e: self.recognize_canvas())
-        self.bind("<Escape>", lambda _e: self.clear_canvas())
-        self.bind("<Delete>", lambda _e: self.clear_canvas())
+        self.bind("<Return>", lambda _e: self.recognize_full_word() if self._is_word_tab_active() else self.recognize_canvas())
+        self.bind("<Escape>", lambda _e: self.clear_full_word_canvas() if self._is_word_tab_active() else self.clear_canvas())
+        self.bind("<Delete>", lambda _e: self.clear_full_word_canvas() if self._is_word_tab_active() else self.clear_canvas())
 
     # ------------------------------------------------------------------
     # Dibujo en el lienzo
@@ -919,12 +1245,15 @@ class LetterRecognizerApp(tk.Tk):
             return
 
         self.status_var.set(f"Modelo activo cambiado a {MODEL_LABELS[key]}.")
-        # Si ya hay una imagen evaluada, re-evaluamos sin volver a agregar al modo palabra
+        # Si ya hay una imagen evaluada en pestaña 1, re-evaluamos sin volver a agregar al modo palabra
         if self.last_arr_28x28 is not None:
             saved_word_mode = self.word_mode.get()
             self.word_mode.set(False)
             self._run_prediction_on_array(self.last_arr_28x28, source_note="Re-evaluado")
             self.word_mode.set(saved_word_mode)
+        # Si ya hay una palabra segmentada en pestaña 2, también la re-evaluamos con el nuevo modelo
+        if self.last_word_segments:
+            self._evaluate_word_segments(self.last_word_segments, source_note="Re-evaluado")
 
     def _update_top3_bars(self, top3: list[tuple[str, float]]) -> None:
         self.update_idletasks()
@@ -996,7 +1325,10 @@ class LetterRecognizerApp(tk.Tk):
     # ------------------------------------------------------------------
     def _refresh_feedback_counter(self) -> None:
         count = get_feedback_count()
-        self.lbl_fb_count.config(text=f"Correcciones guardadas: {count}")
+        text = f"Correcciones guardadas: {count}"
+        self.lbl_fb_count.config(text=text)
+        if hasattr(self, "lbl_word_fb_count"):
+            self.lbl_word_fb_count.config(text=text)
 
     def open_correction_dialog(self) -> None:
         if self._is_retraining:
@@ -1149,6 +1481,12 @@ class LetterRecognizerApp(tk.Tk):
             self.btn_wrong,
             self.btn_retrain,
             self.btn_restore,
+            self.btn_word_recognize,
+            self.btn_word_clear,
+            self.btn_word_load,
+            self.btn_word_wrong,
+            self.btn_word_retrain,
+            self.btn_word_restore,
         ):
             widget.config(state=state)
 
@@ -1221,12 +1559,14 @@ class LetterRecognizerApp(tk.Tk):
             f"Tus dibujos: {bf['accuracy']*100:.1f}% → {af['accuracy']*100:.1f}%"
         )
 
-        # Re-evaluar el dibujo actual si había uno
+        # Re-evaluar el dibujo actual si había uno (en pestaña 1 y/o pestaña 2)
         if self.last_arr_28x28 is not None:
             saved_wm = self.word_mode.get()
             self.word_mode.set(False)
             self._run_prediction_on_array(self.last_arr_28x28, source_note="Modelo reentrenado")
             self.word_mode.set(saved_wm)
+        if self.last_word_segments:
+            self._evaluate_word_segments(self.last_word_segments, source_note="Modelo reentrenado")
 
         summary = (
             f"Modelo reentrenado: {report['model_label']}\n"
@@ -1267,6 +1607,8 @@ class LetterRecognizerApp(tk.Tk):
             model, meta = load_checkpoint(model_key, MODEL_PATHS[model_key], device=self.device)
             self.models[model_key] = model
             self.model_meta[model_key] = meta
+            if self.last_word_segments:
+                self._evaluate_word_segments(self.last_word_segments, source_note="Modelo base")
             self.status_var.set(f"Se restauró el modelo base de {MODEL_LABELS[model_key]}.")
             messagebox.showinfo("Modelo restaurado", "Se restauraron los pesos originales correctamente.")
         else:
@@ -1313,6 +1655,658 @@ class LetterRecognizerApp(tk.Tk):
             )
 
         messagebox.showinfo("Comparativa MLP vs CNN", "\n".join(lines))
+
+    # ------------------------------------------------------------------
+    # Pestaña 2: Reconocimiento de Palabra Completa (Segmentación)
+    # ------------------------------------------------------------------
+    def _draw_word_point(self, x: int, y: int) -> None:
+        r = self.word_brush_radius.get()
+        self.word_draw_canvas.create_oval(
+            x - r, y - r, x + r, y + r, fill="#FFFFFF", outline="#FFFFFF", tags="ink"
+        )
+        self.pil_word_draw.ellipse((x - r, y - r, x + r, y + r), fill=255)
+
+    def _on_word_draw_start(self, event: tk.Event) -> None:
+        # Si había recuadros de una segmentación previa, los quitamos al seguir dibujando
+        self.word_draw_canvas.delete("seg_overlay")
+        self._word_last_xy = (event.x, event.y)
+        self._draw_word_point(event.x, event.y)
+
+    def _on_word_draw_move(self, event: tk.Event) -> None:
+        if self._word_last_xy is None:
+            self._on_word_draw_start(event)
+            return
+        x0, y0 = self._word_last_xy
+        x1, y1 = event.x, event.y
+        r = self.word_brush_radius.get()
+        width = r * 2
+
+        self.word_draw_canvas.create_line(
+            x0,
+            y0,
+            x1,
+            y1,
+            fill="#FFFFFF",
+            width=width,
+            capstyle=tk.ROUND,
+            smooth=True,
+            tags="ink",
+        )
+        self.pil_word_draw.line((x0, y0, x1, y1), fill=255, width=width)
+        self.pil_word_draw.ellipse((x1 - r, y1 - r, x1 + r, y1 + r), fill=255)
+        self._word_last_xy = (x1, y1)
+
+    def _on_word_draw_end(self, _event: tk.Event) -> None:
+        self._word_last_xy = None
+
+    def clear_full_word_canvas(self, keep_status: bool = False) -> None:
+        self.word_draw_canvas.delete("all")
+        self._word_bg_photo = None
+        self.pil_word_canvas = Image.new("L", (WORD_CANVAS_WIDTH, WORD_CANVAS_HEIGHT), color=0)
+        self.pil_word_draw = ImageDraw.Draw(self.pil_word_canvas)
+        self._word_last_xy = None
+        self.last_word_segments = None
+        self.last_word_chars = []
+
+        self.full_word_result_var.set("")
+        self.full_word_meta_var.set("Escribí una palabra en imprenta y presioná Reconocer palabra.")
+        self._render_empty_segment_strip()
+        if not keep_status:
+            self.status_var.set("Lienzo de palabra limpio. Escribí una nueva palabra en imprenta.")
+
+    def _render_empty_segment_strip(self) -> None:
+        for child in self.seg_inner.winfo_children():
+            child.destroy()
+        self._seg_preview_photos.clear()
+        tk.Label(
+            self.seg_inner,
+            text="Acá aparecerán cada una de las letras segmentadas (28×28) con su predicción y confianza.",
+            bg="#F8FAFC",
+            fg=TEXT_MUTED,
+            font=("Segoe UI", 9, "italic"),
+            padx=14,
+            pady=36,
+        ).pack()
+
+    def _render_segment_cards(self, characters: list[dict[str, Any]]) -> None:
+        for child in self.seg_inner.winfo_children():
+            child.destroy()
+        self._seg_preview_photos.clear()
+
+        for idx, ch in enumerate(characters, start=1):
+            if ch.get("space_before"):
+                sp_frame = tk.Frame(self.seg_inner, bg="#F8FAFC", width=28)
+                sp_frame.pack(side="left", fill="y", padx=4, pady=8)
+                tk.Label(
+                    sp_frame,
+                    text="␣\nesp.",
+                    bg="#E2E8F0",
+                    fg=TEXT_MUTED,
+                    font=("Segoe UI", 8, "bold"),
+                    padx=5,
+                    pady=24,
+                ).pack(expand=True)
+
+            card = tk.Frame(
+                self.seg_inner,
+                bg=BG_CARD,
+                highlightbackground=BORDER_COLOR,
+                highlightthickness=1,
+                padx=6,
+                pady=5,
+                cursor="hand2",
+            )
+            card.pack(side="left", padx=4, pady=5)
+
+            pil_28 = array_to_pil_28x28(ch["array_28x28"]).resize(
+                (52, 52), resample=Image.Resampling.NEAREST
+            )
+            photo = ImageTk.PhotoImage(pil_28)
+            self._seg_preview_photos.append(photo)
+
+            lbl_img = tk.Label(card, image=photo, bg="#000000", bd=1, relief="solid", cursor="hand2")
+            lbl_img.pack()
+            lbl_ch = tk.Label(
+                card,
+                text=f"#{idx}  {ch['letter']}",
+                bg=BG_CARD,
+                fg=ACCENT_BLUE_DARK,
+                font=("Consolas", 11, "bold"),
+                cursor="hand2",
+            )
+            lbl_ch.pack(pady=(2, 0))
+            lbl_cf = tk.Label(
+                card,
+                text=f"{ch['confidence'] * 100:.0f}%",
+                bg=BG_CARD,
+                fg=TEXT_MUTED,
+                font=("Segoe UI", 8),
+                cursor="hand2",
+            )
+            lbl_cf.pack()
+
+            # Clic directo en cualquier carácter segmentado para corregirlo en 1 paso
+            for widget in (card, lbl_img, lbl_ch, lbl_cf):
+                widget.bind(
+                    "<Button-1>",
+                    lambda _e, item=ch, pos=idx: self._open_single_segment_correction(item, pos),
+                )
+
+    def _draw_segmentation_overlays(self, characters: list[dict[str, Any]]) -> None:
+        """Dibuja sobre el lienzo ancho los rectángulos de segmentación y la letra predicha."""
+        self.word_draw_canvas.delete("seg_overlay")
+        for idx, ch in enumerate(characters, start=1):
+            x0, y0, x1, y1 = ch["bbox"]
+            pad = 3
+            rx0 = max(1, x0 - pad)
+            ry0 = max(1, y0 - pad)
+            rx1 = min(WORD_CANVAS_WIDTH - 1, x1 + pad)
+            ry1 = min(WORD_CANVAS_HEIGHT - 1, y1 + pad)
+
+            self.word_draw_canvas.create_rectangle(
+                rx0,
+                ry0,
+                rx1,
+                ry1,
+                outline="#10B981",
+                width=2,
+                dash=(4, 2),
+                tags="seg_overlay",
+            )
+            badge_y = ry0 - 11 if ry0 >= 22 else ry1 + 11
+            badge_x = min(max(rx0 + 18, 22), WORD_CANVAS_WIDTH - 22)
+            self.word_draw_canvas.create_rectangle(
+                badge_x - 20,
+                badge_y - 9,
+                badge_x + 20,
+                badge_y + 9,
+                fill=ACCENT_BLUE,
+                outline="",
+                tags="seg_overlay",
+            )
+            self.word_draw_canvas.create_text(
+                badge_x,
+                badge_y,
+                text=f"{idx}:{ch['letter']}",
+                fill="#FFFFFF",
+                font=("Consolas", 9, "bold"),
+                tags="seg_overlay",
+            )
+
+    def _evaluate_word_segments(self, segments: list[dict[str, Any]], source_note: str = "") -> None:
+        active = self._get_active_model()
+        if active is None:
+            return
+        model_key, model = active
+
+        result = predict_word_segments(model, segments, self.device, top_k=3)
+        self.last_word_segments = segments
+
+        text = result["text"]
+        avg_conf = result["avg_confidence"]
+        chars = result["characters"]
+        self.last_word_chars = chars
+
+        self.full_word_result_var.set(text)
+        self.full_word_meta_var.set(
+            f"Modelo: {MODEL_LABELS[model_key]}  |  "
+            f"Letras detectadas: {len(chars)}  |  "
+            f"Confianza media: {avg_conf * 100:.1f}%"
+        )
+        self._draw_segmentation_overlays(chars)
+        self._render_segment_cards(chars)
+
+        prefix = f"{source_note} · " if source_note else ""
+        self.status_var.set(
+            f"{prefix}Palabra reconocida ({model_key.upper()}): «{text}» ({len(chars)} letras, {avg_conf * 100:.1f}%)."
+        )
+
+    def recognize_full_word(self) -> None:
+        if self._is_retraining:
+            messagebox.showinfo("Reentrenamiento en curso", "Esperá a que finalice el reentrenamiento.")
+            return
+        try:
+            segments = segment_word_pil_image(self.pil_word_canvas, auto_invert=False)
+        except EmptyDrawingError as exc:
+            self.status_var.set(str(exc))
+            messagebox.showwarning("Lienzo vacío", str(exc))
+            return
+        except Exception as exc:
+            self.status_var.set(f"Error al segmentar la palabra: {exc}")
+            messagebox.showerror("Error inesperado", f"No se pudo segmentar la palabra:\n{exc}")
+            return
+
+        self._evaluate_word_segments(segments)
+
+    def load_word_image_from_file(self) -> None:
+        if self._is_retraining:
+            return
+        filepath = filedialog.askopenfilename(
+            title="Seleccionar imagen con una palabra en imprenta",
+            filetypes=[
+                ("Imágenes", "*.png *.jpg *.jpeg *.bmp *.gif *.webp"),
+                ("Todos los archivos", "*.*"),
+            ],
+        )
+        if not filepath:
+            return
+
+        try:
+            loaded_img, _ = segment_word_image_file(filepath)
+        except InvalidImageError as exc:
+            self.status_var.set("Error: archivo de imagen inválido.")
+            messagebox.showerror("Archivo inválido", str(exc))
+            return
+        except EmptyDrawingError as exc:
+            self.status_var.set("Error: la imagen cargada no contiene trazos.")
+            messagebox.showwarning("Imagen vacía", str(exc))
+            return
+        except Exception as exc:
+            self.status_var.set(f"Error al abrir imagen: {exc}")
+            messagebox.showerror("Error al cargar archivo", f"No se pudo leer el archivo:\n{exc}")
+            return
+
+        # Normalizar y encajar la imagen en el lienzo ancho 960x240 para que coincidan los recuadros
+        gray = loaded_img.convert("L")
+        arr = np.asarray(gray, dtype=np.float32)
+        border = np.concatenate([arr[0, :], arr[-1, :], arr[:, 0], arr[:, -1]])
+        if float(np.median(border)) > 127.0:
+            arr = 255.0 - arr
+        bg_level = float(np.percentile(arr, 30))
+        arr = np.clip(arr - bg_level, 0.0, 255.0)
+        if float(arr.max()) > 0.0:
+            arr = (arr / float(arr.max())) * 255.0
+        clean_gray = Image.fromarray(arr.astype(np.uint8), mode="L")
+
+        iw, ih = clean_gray.size
+        scale = min((WORD_CANVAS_WIDTH - 24) / max(1, iw), (WORD_CANVAS_HEIGHT - 24) / max(1, ih))
+        nw, nh = max(1, int(round(iw * scale))), max(1, int(round(ih * scale)))
+        resized = clean_gray.resize((nw, nh), resample=Image.Resampling.LANCZOS)
+
+        canvas_img = Image.new("L", (WORD_CANVAS_WIDTH, WORD_CANVAS_HEIGHT), color=0)
+        canvas_img.paste(resized, ((WORD_CANVAS_WIDTH - nw) // 2, (WORD_CANVAS_HEIGHT - nh) // 2))
+
+        self.word_draw_canvas.delete("all")
+        self.pil_word_canvas = canvas_img.copy()
+        self.pil_word_draw = ImageDraw.Draw(self.pil_word_canvas)
+        self._word_bg_photo = ImageTk.PhotoImage(canvas_img)
+        self.word_draw_canvas.create_image(0, 0, anchor="nw", image=self._word_bg_photo)
+
+        segments = segment_word_pil_image(self.pil_word_canvas, auto_invert=False)
+        self._evaluate_word_segments(segments, source_note="Imagen de palabra cargada")
+
+    def copy_full_word_result(self) -> None:
+        text = self.full_word_result_var.get()
+        if not text:
+            messagebox.showinfo("Sin resultado", "Todavía no hay una palabra reconocida para copiar.")
+            return
+        self.clipboard_clear()
+        self.clipboard_append(text)
+        self.status_var.set(f"Palabra copiada al portapapeles: «{text}»")
+
+    def _open_single_segment_correction(self, char_info: dict[str, Any], index: int) -> None:
+        """Abre un diálogo rápido para corregir una sola letra segmentada de la palabra."""
+        if self._is_retraining:
+            return
+        dialog = tk.Toplevel(self)
+        dialog.title(f"Corregir letra #{index} de la palabra")
+        dialog.configure(bg=BG_CARD)
+        dialog.resizable(False, False)
+        dialog.transient(self)
+        dialog.grab_set()
+
+        frame = tk.Frame(dialog, bg=BG_CARD, padx=18, pady=16)
+        frame.pack(fill="both", expand=True)
+
+        tk.Label(
+            frame,
+            text=f"Corregir carácter segmentado #{index}",
+            bg=BG_CARD,
+            fg=TEXT_PRIMARY,
+            font=("Segoe UI", 12, "bold"),
+        ).pack(anchor="w")
+
+        info_row = tk.Frame(frame, bg=BG_CARD)
+        info_row.pack(fill="x", pady=10)
+
+        thumb_img = array_to_pil_28x28(char_info["array_28x28"]).resize(
+            (84, 84), resample=Image.Resampling.NEAREST
+        )
+        thumb_photo = ImageTk.PhotoImage(thumb_img)
+        lbl_thumb = tk.Label(info_row, image=thumb_photo, bg="#000000", bd=2, relief="solid")
+        lbl_thumb.image = thumb_photo  # type: ignore[attr-defined]
+        lbl_thumb.pack(side="left", padx=(0, 14))
+
+        meta_box = tk.Frame(info_row, bg=BG_CARD)
+        meta_box.pack(side="left", fill="both", expand=True)
+        tk.Label(
+            meta_box,
+            text=f"Predicción actual: {char_info['letter']} ({char_info['confidence'] * 100:.1f}%)",
+            bg=BG_CARD,
+            fg=ACCENT_RED,
+            font=("Segoe UI", 10, "bold"),
+        ).pack(anchor="w", pady=(6, 4))
+        tk.Label(
+            meta_box,
+            text="Letra correcta (A–Z):",
+            bg=BG_CARD,
+            fg=TEXT_PRIMARY,
+            font=("Segoe UI", 10),
+        ).pack(anchor="w")
+
+        chosen_var = tk.StringVar(value="")
+        ttk.Combobox(
+            meta_box,
+            textvariable=chosen_var,
+            values=CLASSES,
+            state="readonly",
+            width=8,
+            font=("Segoe UI", 12, "bold"),
+        ).pack(anchor="w", pady=(6, 0))
+
+        grid_frame = tk.Frame(frame, bg=BG_CARD)
+        grid_frame.pack(pady=(6, 12))
+        for i, letter in enumerate(CLASSES):
+            tk.Button(
+                grid_frame,
+                text=letter,
+                width=3,
+                command=lambda ch=letter: chosen_var.set(ch),
+                bg="#F1F5F9",
+                fg=TEXT_PRIMARY,
+                font=("Segoe UI", 9, "bold"),
+                relief="flat",
+                cursor="hand2",
+            ).grid(row=i // 9, column=i % 9, padx=2, pady=2)
+
+        def on_save() -> None:
+            true_letter = chosen_var.get().strip().upper()
+            if true_letter not in CLASSES:
+                messagebox.showwarning(
+                    "Falta elegir letra",
+                    "Seleccioná la letra correcta entre A y Z antes de guardar.",
+                    parent=dialog,
+                )
+                return
+            try:
+                save_correction(
+                    arr_28x28=char_info["array_28x28"],
+                    predicted_letter=char_info["letter"],
+                    true_letter=true_letter,
+                    confidence=char_info["confidence"],
+                    model_type=self.selected_model.get(),
+                )
+            except Exception as exc:
+                messagebox.showerror("Error al guardar", str(exc), parent=dialog)
+                return
+
+            self._refresh_feedback_counter()
+            self.status_var.set(
+                f"Corrección guardada (letra #{index}): predijo «{char_info['letter']}», real «{true_letter}»."
+            )
+            dialog.destroy()
+
+        btn_row = tk.Frame(frame, bg=BG_CARD)
+        btn_row.pack(fill="x")
+        tk.Button(
+            btn_row,
+            text="Guardar corrección",
+            command=on_save,
+            bg=ACCENT_BLUE,
+            fg="#FFFFFF",
+            font=("Segoe UI", 10, "bold"),
+            relief="flat",
+            padx=14,
+            pady=6,
+            cursor="hand2",
+        ).pack(side="right")
+        tk.Button(
+            btn_row,
+            text="Cancelar",
+            command=dialog.destroy,
+            bg="#E2E8F0",
+            fg=TEXT_PRIMARY,
+            font=("Segoe UI", 10),
+            relief="flat",
+            padx=12,
+            pady=6,
+            cursor="hand2",
+        ).pack(side="right", padx=(0, 8))
+
+    def open_word_correction_dialog(self) -> None:
+        """Permite corregir una o varias letras de la palabra reconocida y guardarlas para reentrenar."""
+        if self._is_retraining:
+            return
+        if not self.last_word_chars:
+            messagebox.showinfo(
+                "Sin palabra reconocida",
+                "Primero escribí o cargá una palabra y presioná «Reconocer palabra».\n"
+                "Luego podrás corregir las letras equivocadas y reentrenar la red.",
+            )
+            return
+
+        chars = self.last_word_chars
+        dialog = tk.Toplevel(self)
+        dialog.title("Corregir palabra · Guardar ejemplos para reentrenar")
+        dialog.configure(bg=BG_CARD)
+        dialog.transient(self)
+        dialog.grab_set()
+
+        frame = tk.Frame(dialog, bg=BG_CARD, padx=18, pady=14)
+        frame.pack(fill="both", expand=True)
+
+        tk.Label(
+            frame,
+            text="Corregir letras de la palabra reconocida",
+            bg=BG_CARD,
+            fg=TEXT_PRIMARY,
+            font=("Segoe UI", 12, "bold"),
+        ).pack(anchor="w")
+        tk.Label(
+            frame,
+            text="Escribí la palabra correcta (sin espacios) o ajustá letra por letra abajo:",
+            bg=BG_CARD,
+            fg=TEXT_MUTED,
+            font=("Segoe UI", 9),
+        ).pack(anchor="w", pady=(2, 8))
+
+        # Entrada rápida sincronizada con los selectores de cada carácter
+        quick_row = tk.Frame(frame, bg=BG_CARD)
+        quick_row.pack(fill="x", pady=(0, 10))
+        tk.Label(
+            quick_row,
+            text=f"Palabra correcta ({len(chars)} letras):",
+            bg=BG_CARD,
+            fg=TEXT_PRIMARY,
+            font=("Segoe UI", 9, "bold"),
+        ).pack(side="left", padx=(0, 8))
+
+        initial_letters = "".join(ch["letter"] for ch in chars)
+        quick_var = tk.StringVar(value=initial_letters)
+        quick_entry = tk.Entry(
+            quick_row,
+            textvariable=quick_var,
+            font=("Consolas", 14, "bold"),
+            width=max(14, len(chars) + 4),
+            bg="#F8FAFC",
+            fg=TEXT_PRIMARY,
+            relief="solid",
+            bd=1,
+        )
+        quick_entry.pack(side="left")
+
+        only_changed_var = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            quick_row,
+            text="Guardar solo las letras corregidas (desmarcar para guardar todas)",
+            variable=only_changed_var,
+        ).pack(side="right")
+
+        # Cuadrícula visual con cada carácter 28x28 y su selector A-Z
+        grid_container = tk.Frame(frame, bg="#F8FAFC", highlightbackground="#E2E8F0", highlightthickness=1, padx=8, pady=8)
+        grid_container.pack(fill="x", pady=(0, 12))
+
+        letter_vars: list[tk.StringVar] = []
+        status_labels: list[tk.Label] = []
+        dialog_photos: list[ImageTk.PhotoImage] = []
+        dialog._photos = dialog_photos  # type: ignore[attr-defined]
+        syncing = {"active": False}
+
+        def refresh_badges() -> None:
+            for idx, (ch, var, lbl) in enumerate(zip(chars, letter_vars, status_labels)):
+                val = var.get().strip().upper()
+                if val != ch["letter"]:
+                    lbl.config(text=f"Era {ch['letter']} → {val or '?'}", fg=ACCENT_RED)
+                else:
+                    lbl.config(text=f"Igual ({ch['letter']})", fg=TEXT_MUTED)
+
+        def on_quick_typed(*_args: Any) -> None:
+            if syncing["active"]:
+                return
+            syncing["active"] = True
+            cleaned = "".join(c for c in quick_var.get().upper() if c in CLASSES)
+            for i, var in enumerate(letter_vars):
+                if i < len(cleaned):
+                    var.set(cleaned[i])
+            refresh_badges()
+            syncing["active"] = False
+
+        def on_combo_changed(*_args: Any) -> None:
+            if syncing["active"]:
+                return
+            syncing["active"] = True
+            quick_var.set("".join(v.get().strip().upper()[:1] for v in letter_vars))
+            refresh_badges()
+            syncing["active"] = False
+
+        quick_var.trace_add("write", on_quick_typed)
+
+        cols_per_row = min(8, max(4, len(chars)))
+        for idx, ch in enumerate(chars):
+            cell = tk.Frame(
+                grid_container,
+                bg=BG_CARD,
+                highlightbackground=BORDER_COLOR,
+                highlightthickness=1,
+                padx=8,
+                pady=6,
+            )
+            cell.grid(row=idx // cols_per_row, column=idx % cols_per_row, padx=4, pady=4)
+
+            pil_28 = array_to_pil_28x28(ch["array_28x28"]).resize(
+                (56, 56), resample=Image.Resampling.NEAREST
+            )
+            photo = ImageTk.PhotoImage(pil_28)
+            dialog_photos.append(photo)
+
+            tk.Label(cell, text=f"#{idx + 1}", bg=BG_CARD, fg=TEXT_MUTED, font=("Segoe UI", 8, "bold")).pack()
+            tk.Label(cell, image=photo, bg="#000000", bd=1, relief="solid").pack(pady=(2, 4))
+
+            var = tk.StringVar(value=ch["letter"])
+            var.trace_add("write", on_combo_changed)
+            letter_vars.append(var)
+
+            ttk.Combobox(
+                cell,
+                textvariable=var,
+                values=CLASSES,
+                state="readonly",
+                width=4,
+                font=("Consolas", 11, "bold"),
+            ).pack()
+
+            lbl_st = tk.Label(cell, text=f"Igual ({ch['letter']})", bg=BG_CARD, fg=TEXT_MUTED, font=("Segoe UI", 8))
+            lbl_st.pack(pady=(3, 0))
+            status_labels.append(lbl_st)
+
+        def save_selected(retrain_after: bool = False) -> None:
+            to_save: list[tuple[dict[str, Any], str]] = []
+            for idx, (ch, var) in enumerate(zip(chars, letter_vars), start=1):
+                true_letter = var.get().strip().upper()
+                if true_letter not in CLASSES:
+                    messagebox.showwarning(
+                        "Letra inválida",
+                        f"El carácter #{idx} debe tener una letra válida entre A y Z.",
+                        parent=dialog,
+                    )
+                    return
+                if not only_changed_var.get() or true_letter != ch["letter"]:
+                    to_save.append((ch, true_letter))
+
+            if not to_save:
+                messagebox.showinfo(
+                    "Sin cambios",
+                    "No modificaste ninguna letra.\n"
+                    "Cambiá al menos una letra equivocada o desmarcá «Guardar solo las letras corregidas».",
+                    parent=dialog,
+                )
+                return
+
+            saved_labels = []
+            try:
+                for ch, true_letter in to_save:
+                    save_correction(
+                        arr_28x28=ch["array_28x28"],
+                        predicted_letter=ch["letter"],
+                        true_letter=true_letter,
+                        confidence=ch["confidence"],
+                        model_type=self.selected_model.get(),
+                    )
+                    saved_labels.append(f"{ch['letter']}→{true_letter}")
+            except Exception as exc:
+                messagebox.showerror("Error al guardar correcciones", str(exc), parent=dialog)
+                return
+
+            self._refresh_feedback_counter()
+            self.status_var.set(
+                f"Se guardaron {len(to_save)} ejemplo(s) corregido(s): {', '.join(saved_labels)}."
+            )
+            dialog.destroy()
+
+            if retrain_after:
+                self.start_retraining()
+
+        btn_row = tk.Frame(frame, bg=BG_CARD)
+        btn_row.pack(fill="x")
+
+        tk.Button(
+            btn_row,
+            text="Guardar y reentrenar ahora",
+            command=lambda: save_selected(retrain_after=True),
+            bg=ACCENT_GREEN,
+            fg="#FFFFFF",
+            font=("Segoe UI", 10, "bold"),
+            relief="flat",
+            padx=14,
+            pady=6,
+            cursor="hand2",
+        ).pack(side="right")
+
+        tk.Button(
+            btn_row,
+            text="Solo guardar correcciones",
+            command=lambda: save_selected(retrain_after=False),
+            bg=ACCENT_BLUE,
+            fg="#FFFFFF",
+            font=("Segoe UI", 10, "bold"),
+            relief="flat",
+            padx=14,
+            pady=6,
+            cursor="hand2",
+        ).pack(side="right", padx=(0, 8))
+
+        tk.Button(
+            btn_row,
+            text="Cancelar",
+            command=dialog.destroy,
+            bg="#E2E8F0",
+            fg=TEXT_PRIMARY,
+            font=("Segoe UI", 10),
+            relief="flat",
+            padx=12,
+            pady=6,
+            cursor="hand2",
+        ).pack(side="right", padx=(0, 8))
 
 
 def run_app() -> None:

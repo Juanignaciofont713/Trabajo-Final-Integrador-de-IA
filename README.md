@@ -17,6 +17,7 @@ Esta aplicación de escritorio permite reconocer letras mayúsculas (`A–Z`) di
 - **Resultado completo**: letra reconocida, porcentaje de confianza y **Top 3 letras más probables** con barras visuales.
 - **Vista real de entrada (28×28)**: muestra la imagen exacta (recortada, centrada por centro de masa y escalada a `28×28`) tal como ingresa a la red neuronal.
 - **Modo Palabra**: permite dibujar varias letras seguidas para armar palabras completas (con agregado automático opcional, espacio, borrar última letra, limpiar y copiar).
+- **Reconocimiento de Palabra Completa por Segmentación (pestaña dedicada)**: lienzo ancho (`960×210`) que permite escribir una palabra entera en imprenta, segmenta cada carácter mediante componentes 8-conectados con fusión de trazos solapados horizontalmente (`H`, `T`, `A`, `i`), detecta espacios entre palabras, dibuja recuadros sobre el lienzo y muestra cada `28×28` reconocido con la misma red `CNN`/`MLP` sin reentrenar.
 - **Comparativa MLP vs. CNN**: se entrenan y guardan ambas arquitecturas (**Perceptrón Multicapa** y **Red Convolucional**) y el usuario puede alternar entre ellas en vivo y ver su comparativa de métricas.
 - **Extra «Para ir más allá»**:
   - Botón **«La red se equivocó»**: guarda el dibujo `28×28` junto con la letra correcta elegida por el usuario en `user_feedback/`.
@@ -83,14 +84,14 @@ O simplemente haciendo doble clic en `ejecutar_app.bat` en Windows.
 
 ## 4. Resultados experimentales (MLP vs. CNN)
 
-Evaluación sobre el conjunto de prueba oficial de **EMNIST Letters** (**20.800** imágenes, 26 clases `A–Z`), entrenados durante 12 épocas con aumento de datos afín suave y `AdamW` + `CosineAnnealingLR`:
+Evaluación sobre el conjunto de prueba oficial de **EMNIST Letters** (**20.800** imágenes, 26 clases `A–Z`), entrenados durante **15 épocas** sobre una base ampliada de **140.400 muestras** (`124.800` EMNIST Letters + `15.600` muestras de refuerzo en mayúsculas `A–Z` con 24 tipografías) con `label_smoothing=0.04`, aumento afín enriquecido, `AdamW`, `CosineAnnealingLR` y **Test-Time Augmentation (TTA de 5 vistas)** en inferencia:
 
-| Modelo | Parámetros | Test Accuracy | Test Loss | Letras más fáciles | Letras más difíciles |
-| :--- | :---: | :---: | :---: | :--- | :--- |
-| **Perceptrón Multicapa (MLP)** | 571.290 | **93,35%** | 0,1989 | Z (98%), M (98%), T (98%), P (98%), S (98%) | I (73%), L (78%), G (79%), Q (87%), J (92%) |
-| **Red Convolucional (CNN)** | 875.642 | **95,32%** | 0,1379 | M (99,6%), Z (99,5%), P (99,1%), W (98,8%), S (98,8%) | L (75%), I (78%), G (86%), Q (91%), V (95%) |
+| Modelo | Parámetros | Test Accuracy | Test Loss | Peso en disco |
+| :--- | :---: | :---: | :---: | :---: |
+| **Perceptrón Multicapa (MLP)** | 571.290 | **93,30%** | 0,2100 | 2,19 MB |
+| **Red Convolucional (CNN · 3 bloques)** | 1.084.922 | **95,57%** | 0,1472 | 4,16 MB |
 
-**Conclusión:** La **CNN** supera al **MLP** en **+1,97 puntos porcentuales** (reduciendo el error relativo en casi un 30%, de `6,65%` a `4,68%`) porque las convoluciones 2D extraen patrones espaciales locales invariantes a pequeños desplazamientos del trazo. Además, la mayor fuente de confusión en EMNIST Letters ocurre entre `I` y `L` (dado que EMNIST agrupa mayúsculas y minúsculas en la misma clase, y una `l` minúscula manuscrita es visualmente idéntica a una `I` mayúscula sin serifas).
+**Conclusión:** La **CNN de 3 bloques** (`32 → 64 → 128` + `AdaptiveAvgPool2d`) supera al **MLP** en **+2,27 puntos porcentuales** (reduciendo el error relativo en más de un 33%, de `6,70%` a `4,43%`) y ofrece una gran robustez sobre letras mayúsculas dibujadas con el mouse y palabras completas segmentadas.
 
 ---
 

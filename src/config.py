@@ -19,9 +19,14 @@ CLASSES = [chr(ord("A") + i) for i in range(26)]
 NUM_CLASSES = len(CLASSES)
 IMAGE_SIZE = 28
 
-# Parámetros del lienzo en la interfaz gráfica
-CANVAS_SIZE = 280
-DEFAULT_BRUSH_RADIUS = 11
+# Parámetros del lienzo en la interfaz gráfica (ampliados para mayor comodidad)
+CANVAS_SIZE = 380
+DEFAULT_BRUSH_RADIUS = 14
+
+# Parámetros del lienzo ancho para reconocimiento de palabras completas (segmentación)
+WORD_CANVAS_WIDTH = 1220
+WORD_CANVAS_HEIGHT = 300
+DEFAULT_WORD_BRUSH_RADIUS = 11
 
 # Rutas de modelos entrenados y copias base (para poder restaurar tras reentrenar)
 MODEL_PATHS = {

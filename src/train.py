@@ -103,7 +103,8 @@ def train_single_model(
     num_params = count_parameters(model)
     print(f"Parámetros entrenables: {num_params:,}")
 
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss(label_smoothing=0.04)
+    eval_criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
 
@@ -137,7 +138,7 @@ def train_single_model(
 
         train_loss = running_loss / max(1, seen)
         train_acc = train_correct / max(1, seen)
-        eval_stats = evaluate_model(model, test_loader, criterion, device)
+        eval_stats = evaluate_model(model, test_loader, eval_criterion, device)
 
         history.append(
             {
@@ -206,9 +207,15 @@ def main() -> None:
         default="all",
         help="Arquitectura a entrenar (por defecto: all).",
     )
-    parser.add_argument("--epochs", type=int, default=12, help="Cantidad de épocas.")
+    parser.add_argument("--epochs", type=int, default=15, help="Cantidad de épocas.")
     parser.add_argument("--batch-size", type=int, default=128, help="Tamaño de lote.")
     parser.add_argument("--lr", type=float, default=1e-3, help="Tasa de aprendizaje inicial.")
+    parser.add_argument(
+        "--synthetic-per-class",
+        type=int,
+        default=600,
+        help="Muestras sintéticas en mayúsculas A-Z por clase para reforzar trazos imprenta.",
+    )
     args = parser.parse_args()
 
     ensure_directories()
@@ -216,10 +223,16 @@ def main() -> None:
     device = get_device()
     print(f"Dispositivo detectado: {device}")
 
-    train_loader, test_loader = get_dataloaders(batch_size=args.batch_size, download=True)
+    train_loader, test_loader = get_dataloaders(
+        batch_size=args.batch_size,
+        download=True,
+        use_uppercase_boost=args.synthetic_per_class > 0,
+        synthetic_per_class=args.synthetic_per_class,
+    )
     print(
-        f"Dataset EMNIST Letters cargado: "
-        f"{len(train_loader.dataset):,} entrenamiento | {len(test_loader.dataset):,} prueba"
+        f"Base de conocimiento cargada: "
+        f"{len(train_loader.dataset):,} entrenamiento (EMNIST + refuerzo mayúsculas) | "
+        f"{len(test_loader.dataset):,} prueba EMNIST oficial"
     )
 
     metrics: dict[str, Any] = {}
