@@ -1501,5 +1501,104 @@
     "true_letter": "O",
     "confidence": 1.0,
     "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T13:57:59",
+    "image_file": "corr_20261211_135759_893595_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_135759_893595_L.png",
+    "predicted_letter": "I",
+    "true_letter": "L",
+    "confidence": 0.9478,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T15:34:18",
+    "image_file": "corr_20261211_153418_840085_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153418_840085_L.png",
+    "predicted_letter": "I",
+    "true_letter": "L",
+    "confidence": 0.5728,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T15:36:23",
+    "image_file": "corr_20261211_153623_909252_E.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153623_909252_E.png",
+    "predicted_letter": "F",
+    "true_letter": "E",
+    "confidence": 0.5957,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T15:36:56",
+    "image_file": "corr_20261211_153656_072998_F.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153656_072998_F.png",
+    "predicted_letter": "O",
+    "true_letter": "F",
+    "confidence": 0.6267,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T15:37:30",
+    "image_file": "corr_20261211_153730_807709_V.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153730_807709_V.png",
+    "predicted_letter": "U",
+    "true_letter": "V",
+    "confidence": 0.9229,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T15:37:45",
+    "image_file": "corr_20261211_153745_889930_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153745_889930_O.png",
+    "predicted_letter": "R",
+    "true_letter": "O",
+    "confidence": 0.6268,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T15:38:12",
+    "image_file": "corr_20261211_153812_742289_V.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153812_742289_V.png",
+    "predicted_letter": "A",
+    "true_letter": "V",
+    "confidence": 0.6029,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-11T15:38:12",
+    "image_file": "corr_20261211_153812_742289_S.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153812_742289_S.png",
+    "predicted_letter": "G",
+    "true_letter": "S",
+    "confidence": 0.2955,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-11T15:38:56",
+    "image_file": "corr_20261211_153856_793719_T.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153856_793719_T.png",
+    "predicted_letter": "I",
+    "true_letter": "T",
+    "confidence": 0.5495,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-11T15:39:11",
+    "image_file": "corr_20261211_153911_102474_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153911_102474_N.png",
+    "predicted_letter": "H",
+    "true_letter": "N",
+    "confidence": 0.4577,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-11T15:39:26",
+    "image_file": "corr_20261211_153926_470341_M.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_153926_470341_M.png",
+    "predicted_letter": "N",
+    "true_letter": "M",
+    "confidence": 0.9977,
+    "model_type": "mlp"
   }
 ]
