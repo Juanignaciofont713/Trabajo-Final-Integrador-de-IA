@@ -1,7 +1,8 @@
 # Trabajo Final Integrador · Reconocedor de Letras Manuscritas (A–Z)
 
 **Materia:** Inteligencia Artificial · Universidad del Norte Santo Tomás de Aquino  
-**Variante 1:** Letras dibujadas a mano con interfaz gráfica (26 clases, dataset **EMNIST Letters**)
+**Integrantes:** Juan Ignacio Font · Miguel Gerónimo Font  
+**Variante 1:** Letras dibujadas a mano con interfaz gráfica (26 clases, dataset **EMNIST Letters** + segmentación de palabras completas)
 
 ---
 

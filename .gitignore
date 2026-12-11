@@ -3,13 +3,8 @@
 __pycache__/
 *.py[cod]
 
-# Dataset EMNIST descargado automáticamente por torchvision (~560 MB)
+# Dataset EMNIST descargado automáticamente por torchvision (~23 MB) y caché sintético
 data/
 
-# Feedback temporal de pruebas locales (mantener carpeta vacía si se desea)
-user_feedback/images/*.png
-user_feedback/feedback.json
-user_feedback/retrain_history.json
-
-# Pesos de respaldo opcionales (si pesan demasiado para git, usar train.py)
+# Pesos de respaldo opcionales (si se restauran localmente)
 models/*_base.pt

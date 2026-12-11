@@ -1,0 +1,1505 @@
+[
+  {
+    "timestamp": "2026-11-23T15:55:16",
+    "image_file": "corr_20261123_155516_132861_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_155516_132861_U.png",
+    "predicted_letter": "V",
+    "true_letter": "U",
+    "confidence": 0.7755,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T16:24:24",
+    "image_file": "corr_20261123_162424_166660_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_162424_166660_H.png",
+    "predicted_letter": "X",
+    "true_letter": "H",
+    "confidence": 0.7953,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T16:24:36",
+    "image_file": "corr_20261123_162436_151958_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_162436_151958_H.png",
+    "predicted_letter": "X",
+    "true_letter": "H",
+    "confidence": 0.9968,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T16:25:01",
+    "image_file": "corr_20261123_162501_893562_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_162501_893562_H.png",
+    "predicted_letter": "X",
+    "true_letter": "H",
+    "confidence": 0.5499,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T16:25:25",
+    "image_file": "corr_20261123_162525_726762_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_162525_726762_H.png",
+    "predicted_letter": "Z",
+    "true_letter": "H",
+    "confidence": 0.3509,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T19:56:24",
+    "image_file": "corr_20261123_195624_612571_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_195624_612571_I.png",
+    "predicted_letter": "L",
+    "true_letter": "I",
+    "confidence": 0.7441,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T19:56:40",
+    "image_file": "corr_20261123_195640_952469_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_195640_952469_I.png",
+    "predicted_letter": "L",
+    "true_letter": "I",
+    "confidence": 0.8955,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T19:56:57",
+    "image_file": "corr_20261123_195657_552215_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_195657_552215_I.png",
+    "predicted_letter": "L",
+    "true_letter": "I",
+    "confidence": 0.5604,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T19:58:15",
+    "image_file": "corr_20261123_195815_857669_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_195815_857669_A.png",
+    "predicted_letter": "M",
+    "true_letter": "A",
+    "confidence": 0.6763,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T19:58:31",
+    "image_file": "corr_20261123_195831_299191_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_195831_299191_A.png",
+    "predicted_letter": "T",
+    "true_letter": "A",
+    "confidence": 0.8845,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-11-23T20:06:45",
+    "image_file": "corr_20261123_200645_885646_C.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261123_200645_885646_C.png",
+    "predicted_letter": "T",
+    "true_letter": "C",
+    "confidence": 0.5229,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-03T22:43:39",
+    "image_file": "corr_20261203_224339_293170_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261203_224339_293170_J.png",
+    "predicted_letter": "Z",
+    "true_letter": "J",
+    "confidence": 0.5087,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-03T22:44:01",
+    "image_file": "corr_20261203_224401_179064_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261203_224401_179064_J.png",
+    "predicted_letter": "D",
+    "true_letter": "J",
+    "confidence": 0.5931,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-03T22:44:13",
+    "image_file": "corr_20261203_224413_422511_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261203_224413_422511_G.png",
+    "predicted_letter": "J",
+    "true_letter": "G",
+    "confidence": 0.5203,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-09T23:43:03",
+    "image_file": "corr_20261209_234303_279677_S.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261209_234303_279677_S.png",
+    "predicted_letter": "G",
+    "true_letter": "S",
+    "confidence": 0.7152,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:47:30",
+    "image_file": "corr_20261210_004730_214981_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004730_214981_H.png",
+    "predicted_letter": "W",
+    "true_letter": "H",
+    "confidence": 0.3687,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:47:30",
+    "image_file": "corr_20261210_004730_230524_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004730_230524_O.png",
+    "predicted_letter": "A",
+    "true_letter": "O",
+    "confidence": 0.9997,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:47:30",
+    "image_file": "corr_20261210_004730_230524_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004730_230524_L.png",
+    "predicted_letter": "J",
+    "true_letter": "L",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:47:30",
+    "image_file": "corr_20261210_004730_246181_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004730_246181_A.png",
+    "predicted_letter": "U",
+    "true_letter": "A",
+    "confidence": 0.8887,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:47:30",
+    "image_file": "corr_20261210_004730_246181_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004730_246181_J.png",
+    "predicted_letter": "M",
+    "true_letter": "J",
+    "confidence": 0.6497,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:47:30",
+    "image_file": "corr_20261210_004730_246181_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004730_246181_U.png",
+    "predicted_letter": "I",
+    "true_letter": "U",
+    "confidence": 0.5496,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:06",
+    "image_file": "corr_20261210_004806_831936_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004806_831936_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:06",
+    "image_file": "corr_20261210_004806_831936_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004806_831936_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:06",
+    "image_file": "corr_20261210_004806_847559_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004806_847559_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.9998,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:06",
+    "image_file": "corr_20261210_004806_847559_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004806_847559_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:06",
+    "image_file": "corr_20261210_004806_863185_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004806_863185_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:06",
+    "image_file": "corr_20261210_004806_863185_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004806_863185_U.png",
+    "predicted_letter": "U",
+    "true_letter": "U",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:40",
+    "image_file": "corr_20261210_004840_489046_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004840_489046_H.png",
+    "predicted_letter": "W",
+    "true_letter": "H",
+    "confidence": 0.3173,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:40",
+    "image_file": "corr_20261210_004840_489046_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004840_489046_O.png",
+    "predicted_letter": "L",
+    "true_letter": "O",
+    "confidence": 0.8494,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:40",
+    "image_file": "corr_20261210_004840_504622_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004840_504622_L.png",
+    "predicted_letter": "A",
+    "true_letter": "L",
+    "confidence": 0.9961,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:40",
+    "image_file": "corr_20261210_004840_504622_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004840_504622_A.png",
+    "predicted_letter": "J",
+    "true_letter": "A",
+    "confidence": 0.7626,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:40",
+    "image_file": "corr_20261210_004840_520249_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004840_520249_J.png",
+    "predicted_letter": "H",
+    "true_letter": "J",
+    "confidence": 0.3597,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:52",
+    "image_file": "corr_20261210_004852_788571_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004852_788571_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:52",
+    "image_file": "corr_20261210_004852_788571_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004852_788571_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9998,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:52",
+    "image_file": "corr_20261210_004852_788571_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004852_788571_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.9995,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:52",
+    "image_file": "corr_20261210_004852_804110_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004852_804110_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:48:52",
+    "image_file": "corr_20261210_004852_804110_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004852_804110_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.9998,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:49:25",
+    "image_file": "corr_20261210_004925_552663_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004925_552663_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:49:25",
+    "image_file": "corr_20261210_004925_552663_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004925_552663_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:49:25",
+    "image_file": "corr_20261210_004925_552663_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004925_552663_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:49:25",
+    "image_file": "corr_20261210_004925_568209_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004925_568209_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:49:25",
+    "image_file": "corr_20261210_004925_568209_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_004925_568209_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:53:25",
+    "image_file": "corr_20261210_005325_427297_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_005325_427297_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.9821,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T00:53:44",
+    "image_file": "corr_20261210_005344_328685_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_005344_328685_A.png",
+    "predicted_letter": "L",
+    "true_letter": "A",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T01:00:40",
+    "image_file": "corr_20261210_010040_534326_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010040_534326_U.png",
+    "predicted_letter": "V",
+    "true_letter": "U",
+    "confidence": 0.6596,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:01:03",
+    "image_file": "corr_20261210_010103_874733_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010103_874733_J.png",
+    "predicted_letter": "I",
+    "true_letter": "J",
+    "confidence": 0.5446,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:01:53",
+    "image_file": "corr_20261210_010153_049608_R.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010153_049608_R.png",
+    "predicted_letter": "A",
+    "true_letter": "R",
+    "confidence": 0.2576,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:03",
+    "image_file": "corr_20261210_010203_367512_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010203_367512_O.png",
+    "predicted_letter": "Q",
+    "true_letter": "O",
+    "confidence": 0.5701,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:47",
+    "image_file": "corr_20261210_010247_343227_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010247_343227_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 0.9979,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:47",
+    "image_file": "corr_20261210_010247_343227_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010247_343227_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9816,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:47",
+    "image_file": "corr_20261210_010247_374481_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010247_374481_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.9233,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:47",
+    "image_file": "corr_20261210_010247_391049_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010247_391049_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.707,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:47",
+    "image_file": "corr_20261210_010247_406557_P.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010247_406557_P.png",
+    "predicted_letter": "H",
+    "true_letter": "P",
+    "confidence": 0.5463,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:47",
+    "image_file": "corr_20261210_010247_422193_R.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010247_422193_R.png",
+    "predicted_letter": "O",
+    "true_letter": "R",
+    "confidence": 0.9915,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:47",
+    "image_file": "corr_20261210_010247_422193_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010247_422193_O.png",
+    "predicted_letter": "F",
+    "true_letter": "O",
+    "confidence": 0.7459,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:02:47",
+    "image_file": "corr_20261210_010247_422193_F.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010247_422193_F.png",
+    "predicted_letter": "E",
+    "true_letter": "F",
+    "confidence": 0.9627,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:17",
+    "image_file": "corr_20261210_010317_341760_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010317_341760_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 0.994,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:17",
+    "image_file": "corr_20261210_010317_341760_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010317_341760_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9889,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:17",
+    "image_file": "corr_20261210_010317_357392_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010317_357392_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.9845,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:17",
+    "image_file": "corr_20261210_010317_389571_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010317_389571_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9781,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:17",
+    "image_file": "corr_20261210_010317_389571_P.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010317_389571_P.png",
+    "predicted_letter": "P",
+    "true_letter": "P",
+    "confidence": 0.9357,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:17",
+    "image_file": "corr_20261210_010317_405082_R.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010317_405082_R.png",
+    "predicted_letter": "R",
+    "true_letter": "R",
+    "confidence": 0.9741,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:17",
+    "image_file": "corr_20261210_010317_405082_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010317_405082_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.8802,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:17",
+    "image_file": "corr_20261210_010317_420721_F.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010317_420721_F.png",
+    "predicted_letter": "F",
+    "true_letter": "F",
+    "confidence": 0.9781,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:34",
+    "image_file": "corr_20261210_010334_956370_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010334_956370_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 0.9951,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:34",
+    "image_file": "corr_20261210_010334_956370_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010334_956370_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9946,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:34",
+    "image_file": "corr_20261210_010334_956370_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010334_956370_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.9906,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:34",
+    "image_file": "corr_20261210_010334_972001_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010334_972001_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9826,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:34",
+    "image_file": "corr_20261210_010334_972001_P.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010334_972001_P.png",
+    "predicted_letter": "P",
+    "true_letter": "P",
+    "confidence": 0.981,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:34",
+    "image_file": "corr_20261210_010334_987627_R.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010334_987627_R.png",
+    "predicted_letter": "R",
+    "true_letter": "R",
+    "confidence": 0.9852,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:35",
+    "image_file": "corr_20261210_010334_987627_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010334_987627_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.973,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:35",
+    "image_file": "corr_20261210_010335_007262_F.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010335_007262_F.png",
+    "predicted_letter": "F",
+    "true_letter": "F",
+    "confidence": 0.9878,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:50",
+    "image_file": "corr_20261210_010350_675751_E.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010350_675751_E.png",
+    "predicted_letter": "F",
+    "true_letter": "E",
+    "confidence": 0.9985,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:53",
+    "image_file": "corr_20261210_010353_435029_F.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010353_435029_F.png",
+    "predicted_letter": "O",
+    "true_letter": "F",
+    "confidence": 0.9987,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:03:57",
+    "image_file": "corr_20261210_010357_167176_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010357_167176_O.png",
+    "predicted_letter": "R",
+    "true_letter": "O",
+    "confidence": 0.9984,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:04:47",
+    "image_file": "corr_20261210_010447_540677_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010447_540677_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 0.9945,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:04:47",
+    "image_file": "corr_20261210_010447_540677_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010447_540677_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9936,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:04:47",
+    "image_file": "corr_20261210_010447_556305_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010447_556305_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.9955,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:04:47",
+    "image_file": "corr_20261210_010447_556305_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010447_556305_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9918,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:04:47",
+    "image_file": "corr_20261210_010447_571932_P.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010447_571932_P.png",
+    "predicted_letter": "P",
+    "true_letter": "P",
+    "confidence": 0.9852,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:04:47",
+    "image_file": "corr_20261210_010447_571932_R.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010447_571932_R.png",
+    "predicted_letter": "R",
+    "true_letter": "R",
+    "confidence": 0.8168,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:04:47",
+    "image_file": "corr_20261210_010447_587555_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010447_587555_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.911,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:04:47",
+    "image_file": "corr_20261210_010447_587555_F.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010447_587555_F.png",
+    "predicted_letter": "F",
+    "true_letter": "F",
+    "confidence": 0.7502,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:10",
+    "image_file": "corr_20261210_010510_987966_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010510_987966_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 0.996,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:11",
+    "image_file": "corr_20261210_010510_987966_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010510_987966_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9901,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:11",
+    "image_file": "corr_20261210_010511_003593_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010511_003593_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.996,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:11",
+    "image_file": "corr_20261210_010511_009603_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010511_009603_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.991,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:11",
+    "image_file": "corr_20261210_010511_020169_P.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010511_020169_P.png",
+    "predicted_letter": "P",
+    "true_letter": "P",
+    "confidence": 0.9916,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:11",
+    "image_file": "corr_20261210_010511_035677_R.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010511_035677_R.png",
+    "predicted_letter": "R",
+    "true_letter": "R",
+    "confidence": 0.8716,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:11",
+    "image_file": "corr_20261210_010511_035677_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010511_035677_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9369,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:11",
+    "image_file": "corr_20261210_010511_054822_F.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010511_054822_F.png",
+    "predicted_letter": "F",
+    "true_letter": "F",
+    "confidence": 0.7863,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:46",
+    "image_file": "corr_20261210_010546_665446_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010546_665446_L.png",
+    "predicted_letter": "O",
+    "true_letter": "L",
+    "confidence": 0.779,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:46",
+    "image_file": "corr_20261210_010546_665446_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010546_665446_A.png",
+    "predicted_letter": "O",
+    "true_letter": "A",
+    "confidence": 0.4534,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:58",
+    "image_file": "corr_20261210_010558_015048_H.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010558_015048_H.png",
+    "predicted_letter": "H",
+    "true_letter": "H",
+    "confidence": 0.9923,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:58",
+    "image_file": "corr_20261210_010558_030556_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010558_030556_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9793,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:58",
+    "image_file": "corr_20261210_010558_030556_L.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010558_030556_L.png",
+    "predicted_letter": "L",
+    "true_letter": "L",
+    "confidence": 0.9655,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:58",
+    "image_file": "corr_20261210_010558_046192_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010558_046192_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.986,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:58",
+    "image_file": "corr_20261210_010558_055703_P.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010558_055703_P.png",
+    "predicted_letter": "P",
+    "true_letter": "P",
+    "confidence": 0.9608,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:58",
+    "image_file": "corr_20261210_010558_062768_R.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010558_062768_R.png",
+    "predicted_letter": "R",
+    "true_letter": "R",
+    "confidence": 0.5554,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:05:58",
+    "image_file": "corr_20261210_010558_062768_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010558_062768_O.png",
+    "predicted_letter": "F",
+    "true_letter": "O",
+    "confidence": 0.6424,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T01:06:11",
+    "image_file": "corr_20261210_010611_633918_F.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_010611_633918_F.png",
+    "predicted_letter": "O",
+    "true_letter": "F",
+    "confidence": 0.9796,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T23:51:43",
+    "image_file": "corr_20261210_235143_049378_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235143_049378_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.9174,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:51:43",
+    "image_file": "corr_20261210_235143_174124_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235143_174124_U.png",
+    "predicted_letter": "V",
+    "true_letter": "U",
+    "confidence": 0.5365,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:51:43",
+    "image_file": "corr_20261210_235143_183414_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235143_183414_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9851,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:51:43",
+    "image_file": "corr_20261210_235143_190996_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235143_190996_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9671,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:51:43",
+    "image_file": "corr_20261210_235143_199339_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235143_199339_I.png",
+    "predicted_letter": "I",
+    "true_letter": "I",
+    "confidence": 0.9436,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:51:43",
+    "image_file": "corr_20261210_235143_206918_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235143_206918_G.png",
+    "predicted_letter": "G",
+    "true_letter": "G",
+    "confidence": 0.9703,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:51:43",
+    "image_file": "corr_20261210_235143_214880_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235143_214880_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9692,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:52:01",
+    "image_file": "corr_20261210_235201_079602_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235201_079602_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.9959,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:52:01",
+    "image_file": "corr_20261210_235201_403162_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235201_403162_U.png",
+    "predicted_letter": "U",
+    "true_letter": "U",
+    "confidence": 0.9942,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:52:01",
+    "image_file": "corr_20261210_235201_410983_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235201_410983_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9903,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:52:01",
+    "image_file": "corr_20261210_235201_420282_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235201_420282_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9955,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:52:01",
+    "image_file": "corr_20261210_235201_429025_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235201_429025_I.png",
+    "predicted_letter": "I",
+    "true_letter": "I",
+    "confidence": 0.9899,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:52:01",
+    "image_file": "corr_20261210_235201_439566_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235201_439566_G.png",
+    "predicted_letter": "G",
+    "true_letter": "G",
+    "confidence": 0.999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:52:01",
+    "image_file": "corr_20261210_235201_447072_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235201_447072_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.995,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_076398_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_076398_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.9988,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_079666_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_079666_U.png",
+    "predicted_letter": "U",
+    "true_letter": "U",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_089648_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_089648_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.7903,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_097974_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_097974_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9984,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_105505_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_105505_I.png",
+    "predicted_letter": "I",
+    "true_letter": "I",
+    "confidence": 0.9437,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_113116_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_113116_G.png",
+    "predicted_letter": "G",
+    "true_letter": "G",
+    "confidence": 0.9995,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_120268_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_120268_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_129363_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_129363_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9593,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_137493_C.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_137493_C.png",
+    "predicted_letter": "C",
+    "true_letter": "C",
+    "confidence": 0.9765,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_145044_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_145044_I.png",
+    "predicted_letter": "O",
+    "true_letter": "I",
+    "confidence": 0.9098,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_153311_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_153311_O.png",
+    "predicted_letter": "I",
+    "true_letter": "O",
+    "confidence": 0.9762,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:33",
+    "image_file": "corr_20261210_235333_161436_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235333_161436_O.png",
+    "predicted_letter": "R",
+    "true_letter": "O",
+    "confidence": 0.8693,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_201019_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_201019_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.9994,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_204020_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_204020_U.png",
+    "predicted_letter": "U",
+    "true_letter": "U",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_212428_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_212428_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9895,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_221326_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_221326_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9996,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_230464_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_230464_I.png",
+    "predicted_letter": "I",
+    "true_letter": "I",
+    "confidence": 0.9998,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_238896_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_238896_G.png",
+    "predicted_letter": "G",
+    "true_letter": "G",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_240451_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_240451_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9998,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_255934_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_255934_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9979,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_263622_C.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_263622_C.png",
+    "predicted_letter": "C",
+    "true_letter": "C",
+    "confidence": 0.998,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_271819_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_271819_I.png",
+    "predicted_letter": "I",
+    "true_letter": "I",
+    "confidence": 0.9894,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_280520_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_280520_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.977,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:53:59",
+    "image_file": "corr_20261210_235359_287860_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235359_287860_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 0.9776,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:54:30",
+    "image_file": "corr_20261210_235430_797259_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235430_797259_U.png",
+    "predicted_letter": "V",
+    "true_letter": "U",
+    "confidence": 0.4591,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:54:44",
+    "image_file": "corr_20261210_235444_108131_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235444_108131_A.png",
+    "predicted_letter": "L",
+    "true_letter": "A",
+    "confidence": 0.4291,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:54:52",
+    "image_file": "corr_20261210_235452_387656_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235452_387656_A.png",
+    "predicted_letter": "L",
+    "true_letter": "A",
+    "confidence": 0.4291,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-10T23:55:38",
+    "image_file": "corr_20261210_235538_523911_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235538_523911_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.7504,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T23:55:38",
+    "image_file": "corr_20261210_235538_526444_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235538_526444_U.png",
+    "predicted_letter": "V",
+    "true_letter": "U",
+    "confidence": 0.9455,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T23:55:38",
+    "image_file": "corr_20261210_235538_536305_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235538_536305_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9909,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T23:55:38",
+    "image_file": "corr_20261210_235538_546583_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235538_546583_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9725,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T23:55:38",
+    "image_file": "corr_20261210_235538_555226_I.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235538_555226_I.png",
+    "predicted_letter": "Z",
+    "true_letter": "I",
+    "confidence": 0.602,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T23:55:38",
+    "image_file": "corr_20261210_235538_564334_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235538_564334_G.png",
+    "predicted_letter": "G",
+    "true_letter": "G",
+    "confidence": 0.9348,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-10T23:55:38",
+    "image_file": "corr_20261210_235538_570198_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261210_235538_570198_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.7473,
+    "model_type": "mlp"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:23",
+    "image_file": "corr_20261211_000223_075542_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000223_075542_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.9998,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:23",
+    "image_file": "corr_20261211_000223_077542_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000223_077542_U.png",
+    "predicted_letter": "U",
+    "true_letter": "U",
+    "confidence": 0.6669,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:23",
+    "image_file": "corr_20261211_000223_087921_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000223_087921_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9993,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:23",
+    "image_file": "corr_20261211_000223_094787_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000223_094787_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9929,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:23",
+    "image_file": "corr_20261211_000223_108367_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000223_108367_G.png",
+    "predicted_letter": "G",
+    "true_letter": "G",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:39",
+    "image_file": "corr_20261211_000239_978406_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000239_978406_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:39",
+    "image_file": "corr_20261211_000239_980368_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000239_980368_U.png",
+    "predicted_letter": "U",
+    "true_letter": "U",
+    "confidence": 0.9991,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:39",
+    "image_file": "corr_20261211_000239_989219_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000239_989219_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:40",
+    "image_file": "corr_20261211_000239_998671_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000239_998671_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:02:40",
+    "image_file": "corr_20261211_000240_006926_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000240_006926_G.png",
+    "predicted_letter": "G",
+    "true_letter": "G",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:03:11",
+    "image_file": "corr_20261211_000311_619045_J.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000311_619045_J.png",
+    "predicted_letter": "J",
+    "true_letter": "J",
+    "confidence": 0.972,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:03:11",
+    "image_file": "corr_20261211_000311_622817_U.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000311_622817_U.png",
+    "predicted_letter": "U",
+    "true_letter": "U",
+    "confidence": 0.9985,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:03:11",
+    "image_file": "corr_20261211_000311_633012_A.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000311_633012_A.png",
+    "predicted_letter": "A",
+    "true_letter": "A",
+    "confidence": 0.4976,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:03:11",
+    "image_file": "corr_20261211_000311_642747_N.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000311_642747_N.png",
+    "predicted_letter": "N",
+    "true_letter": "N",
+    "confidence": 0.9999,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:03:11",
+    "image_file": "corr_20261211_000311_654189_G.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000311_654189_G.png",
+    "predicted_letter": "G",
+    "true_letter": "G",
+    "confidence": 0.9998,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:03:11",
+    "image_file": "corr_20261211_000311_664091_E.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000311_664091_E.png",
+    "predicted_letter": "E",
+    "true_letter": "E",
+    "confidence": 0.9994,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:03:11",
+    "image_file": "corr_20261211_000311_673759_R.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000311_673759_R.png",
+    "predicted_letter": "O",
+    "true_letter": "R",
+    "confidence": 0.5048,
+    "model_type": "cnn"
+  },
+  {
+    "timestamp": "2026-12-11T00:03:11",
+    "image_file": "corr_20261211_000311_685696_O.png",
+    "image_path": "C:\\Users\\Ignacio\\.gemini\\antigravity\\scratch\\tfi-letras-emnist\\user_feedback\\images\\corr_20261211_000311_685696_O.png",
+    "predicted_letter": "O",
+    "true_letter": "O",
+    "confidence": 1.0,
+    "model_type": "cnn"
+  }
+]

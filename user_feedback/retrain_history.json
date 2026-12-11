@@ -1,0 +1,1036 @@
+[
+  {
+    "timestamp": "2026-11-23T15:55:27",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 1,
+    "epochs": 6,
+    "elapsed_sec": 1.9,
+    "before_feedback": {
+      "correct": 0,
+      "total": 1,
+      "accuracy": 0.0,
+      "avg_true_confidence": 0.2243427038192749
+    },
+    "after_feedback": {
+      "correct": 1,
+      "total": 1,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9985485672950745
+    },
+    "before_emnist_acc": 0.9519,
+    "after_emnist_acc": 0.95
+  },
+  {
+    "timestamp": "2026-11-23T16:25:11",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 4,
+    "epochs": 6,
+    "elapsed_sec": 1.8,
+    "before_feedback": {
+      "correct": 1,
+      "total": 4,
+      "accuracy": 0.25,
+      "avg_true_confidence": 0.2508117374309222
+    },
+    "after_feedback": {
+      "correct": 4,
+      "total": 4,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.999525785446167
+    },
+    "before_emnist_acc": 0.95,
+    "after_emnist_acc": 0.9433
+  },
+  {
+    "timestamp": "2026-11-23T19:57:04",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 8,
+    "epochs": 6,
+    "elapsed_sec": 2.1,
+    "before_feedback": {
+      "correct": 4,
+      "total": 8,
+      "accuracy": 0.5,
+      "avg_true_confidence": 0.6043021157383919
+    },
+    "after_feedback": {
+      "correct": 8,
+      "total": 8,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9888998568058014
+    },
+    "before_emnist_acc": 0.9433,
+    "after_emnist_acc": 0.9346
+  },
+  {
+    "timestamp": "2026-11-23T19:58:20",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 9,
+    "epochs": 6,
+    "elapsed_sec": 1.6,
+    "before_feedback": {
+      "correct": 8,
+      "total": 9,
+      "accuracy": 0.8888888888888888,
+      "avg_true_confidence": 0.9030172940757539
+    },
+    "after_feedback": {
+      "correct": 9,
+      "total": 9,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9985673824946085
+    },
+    "before_emnist_acc": 0.9346,
+    "after_emnist_acc": 0.9356
+  },
+  {
+    "timestamp": "2026-11-23T19:58:35",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 10,
+    "epochs": 6,
+    "elapsed_sec": 1.6,
+    "before_feedback": {
+      "correct": 9,
+      "total": 10,
+      "accuracy": 0.9,
+      "avg_true_confidence": 0.8987216337452992
+    },
+    "after_feedback": {
+      "correct": 10,
+      "total": 10,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9997964441776276
+    },
+    "before_emnist_acc": 0.9356,
+    "after_emnist_acc": 0.9356
+  },
+  {
+    "timestamp": "2026-11-23T20:06:49",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 11,
+    "epochs": 6,
+    "elapsed_sec": 1.7,
+    "before_feedback": {
+      "correct": 10,
+      "total": 11,
+      "accuracy": 0.9090909090909091,
+      "avg_true_confidence": 0.9518310698595914
+    },
+    "after_feedback": {
+      "correct": 11,
+      "total": 11,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999482794241472
+    },
+    "before_emnist_acc": 0.9356,
+    "after_emnist_acc": 0.9365
+  },
+  {
+    "timestamp": "2026-12-03T22:43:46",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 12,
+    "epochs": 6,
+    "elapsed_sec": 2.1,
+    "before_feedback": {
+      "correct": 11,
+      "total": 12,
+      "accuracy": 0.9166666666666666,
+      "avg_true_confidence": 0.9518607060114542
+    },
+    "after_feedback": {
+      "correct": 12,
+      "total": 12,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9998606195052465
+    },
+    "before_emnist_acc": 0.9365,
+    "after_emnist_acc": 0.9288
+  },
+  {
+    "timestamp": "2026-12-03T22:44:05",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 13,
+    "epochs": 6,
+    "elapsed_sec": 1.5,
+    "before_feedback": {
+      "correct": 12,
+      "total": 13,
+      "accuracy": 0.9230769230769231,
+      "avg_true_confidence": 0.9484930359400235
+    },
+    "after_feedback": {
+      "correct": 13,
+      "total": 13,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999504135205195
+    },
+    "before_emnist_acc": 0.9288,
+    "after_emnist_acc": 0.925
+  },
+  {
+    "timestamp": "2026-12-03T22:44:17",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 14,
+    "epochs": 6,
+    "elapsed_sec": 1.5,
+    "before_feedback": {
+      "correct": 13,
+      "total": 14,
+      "accuracy": 0.9285714285714286,
+      "avg_true_confidence": 0.9290216020973665
+    },
+    "after_feedback": {
+      "correct": 14,
+      "total": 14,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999050838606698
+    },
+    "before_emnist_acc": 0.925,
+    "after_emnist_acc": 0.925
+  },
+  {
+    "timestamp": "2026-12-03T22:44:36",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 14,
+    "epochs": 6,
+    "elapsed_sec": 1.5,
+    "before_feedback": {
+      "correct": 14,
+      "total": 14,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999050838606698
+    },
+    "after_feedback": {
+      "correct": 14,
+      "total": 14,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999282147203173
+    },
+    "before_emnist_acc": 0.925,
+    "after_emnist_acc": 0.9279
+  },
+  {
+    "timestamp": "2026-12-09T23:43:09",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 15,
+    "epochs": 6,
+    "elapsed_sec": 1.9,
+    "before_feedback": {
+      "correct": 14,
+      "total": 15,
+      "accuracy": 0.9333333333333333,
+      "avg_true_confidence": 0.9488229682048162
+    },
+    "after_feedback": {
+      "correct": 15,
+      "total": 15,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999596039454143
+    },
+    "before_emnist_acc": 0.9279,
+    "after_emnist_acc": 0.9279
+  },
+  {
+    "timestamp": "2026-12-10T00:47:33",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 21,
+    "epochs": 6,
+    "elapsed_sec": 1.9,
+    "before_feedback": {
+      "correct": 15,
+      "total": 21,
+      "accuracy": 0.7142857142857143,
+      "avg_true_confidence": 0.71704174209345
+    },
+    "after_feedback": {
+      "correct": 21,
+      "total": 21,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9998622848874047
+    },
+    "before_emnist_acc": 0.9279,
+    "after_emnist_acc": 0.9288
+  },
+  {
+    "timestamp": "2026-12-10T00:47:45",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 21,
+    "epochs": 6,
+    "elapsed_sec": 1.5,
+    "before_feedback": {
+      "correct": 21,
+      "total": 21,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9998622848874047
+    },
+    "after_feedback": {
+      "correct": 21,
+      "total": 21,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999628804978871
+    },
+    "before_emnist_acc": 0.9288,
+    "after_emnist_acc": 0.9269
+  },
+  {
+    "timestamp": "2026-12-10T00:48:10",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 27,
+    "epochs": 6,
+    "elapsed_sec": 1.6,
+    "before_feedback": {
+      "correct": 27,
+      "total": 27,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999574731897425
+    },
+    "after_feedback": {
+      "correct": 27,
+      "total": 27,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999739593929715
+    },
+    "before_emnist_acc": 0.9269,
+    "after_emnist_acc": 0.926
+  },
+  {
+    "timestamp": "2026-12-10T00:48:43",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 32,
+    "epochs": 6,
+    "elapsed_sec": 1.7,
+    "before_feedback": {
+      "correct": 27,
+      "total": 32,
+      "accuracy": 0.84375,
+      "avg_true_confidence": 0.8536748490510817
+    },
+    "after_feedback": {
+      "correct": 32,
+      "total": 32,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999463148415089
+    },
+    "before_emnist_acc": 0.926,
+    "after_emnist_acc": 0.9183
+  },
+  {
+    "timestamp": "2026-12-10T00:48:56",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 37,
+    "epochs": 6,
+    "elapsed_sec": 1.7,
+    "before_feedback": {
+      "correct": 37,
+      "total": 37,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999302142375225
+    },
+    "after_feedback": {
+      "correct": 37,
+      "total": 37,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999771134273426
+    },
+    "before_emnist_acc": 0.9183,
+    "after_emnist_acc": 0.9125
+  },
+  {
+    "timestamp": "2026-12-10T00:49:29",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 42,
+    "epochs": 6,
+    "elapsed_sec": 1.8,
+    "before_feedback": {
+      "correct": 42,
+      "total": 42,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999778653894152
+    },
+    "after_feedback": {
+      "correct": 42,
+      "total": 42,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.999973231837863
+    },
+    "before_emnist_acc": 0.9125,
+    "after_emnist_acc": 0.9163
+  },
+  {
+    "timestamp": "2026-12-10T00:53:32",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 43,
+    "epochs": 6,
+    "elapsed_sec": 1.7,
+    "before_feedback": {
+      "correct": 43,
+      "total": 43,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9995571208554644
+    },
+    "after_feedback": {
+      "correct": 43,
+      "total": 43,
+      "accuracy": 1.0,
+      "avg_true_confidence": 0.9999702406484027
+    },
+    "before_emnist_acc": 0.9163,
+    "after_emnist_acc": 0.9163
+  },
+  {
+    "timestamp": "2026-12-10T00:53:47",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 44,
+    "epochs": 6,
+    "elapsed_sec": 1.7,
+    "before_feedback": {
+      "correct": 43,
+      "total": 44,
+      "accuracy": 0.9772727272727273,
+      "avg_true_confidence": 0.9772436640933662
+    },
+    "after_feedback": {
+      "correct": 43,
+      "total": 44,
+      "accuracy": 0.9772727272727273,
+      "avg_true_confidence": 0.9771593333306637
+    },
+    "before_emnist_acc": 0.9163,
+    "after_emnist_acc": 0.9125
+  },
+  {
+    "timestamp": "2026-12-10T01:00:43",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 45,
+    "epochs": 6,
+    "elapsed_sec": 1.8,
+    "before_feedback": {
+      "correct": 3,
+      "total": 45,
+      "accuracy": 0.06666666666666667,
+      "avg_true_confidence": 0.09006213201678798
+    },
+    "after_feedback": {
+      "correct": 44,
+      "total": 45,
+      "accuracy": 0.9777777777777777,
+      "avg_true_confidence": 0.9553695566124386
+    },
+    "before_emnist_acc": 0.8769,
+    "after_emnist_acc": 0.8721
+  },
+  {
+    "timestamp": "2026-12-10T01:01:06",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 46,
+    "epochs": 6,
+    "elapsed_sec": 1.6,
+    "before_feedback": {
+      "correct": 7,
+      "total": 46,
+      "accuracy": 0.15217391304347827,
+      "avg_true_confidence": 0.13156963524638937
+    },
+    "after_feedback": {
+      "correct": 45,
+      "total": 46,
+      "accuracy": 0.9782608695652174,
+      "avg_true_confidence": 0.957481733482817
+    },
+    "before_emnist_acc": 0.8962,
+    "after_emnist_acc": 0.8885
+  },
+  {
+    "timestamp": "2026-12-10T01:01:14",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 46,
+    "epochs": 6,
+    "elapsed_sec": 1.7,
+    "before_feedback": {
+      "correct": 45,
+      "total": 46,
+      "accuracy": 0.9782608695652174,
+      "avg_true_confidence": 0.957481733482817
+    },
+    "after_feedback": {
+      "correct": 45,
+      "total": 46,
+      "accuracy": 0.9782608695652174,
+      "avg_true_confidence": 0.9658061175242715
+    },
+    "before_emnist_acc": 0.8885,
+    "after_emnist_acc": 0.8788
+  },
+  {
+    "timestamp": "2026-12-10T01:01:57",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 47,
+    "epochs": 6,
+    "elapsed_sec": 1.6,
+    "before_feedback": {
+      "correct": 6,
+      "total": 47,
+      "accuracy": 0.1276595744680851,
+      "avg_true_confidence": 0.13224262823697497
+    },
+    "after_feedback": {
+      "correct": 46,
+      "total": 47,
+      "accuracy": 0.9787234042553191,
+      "avg_true_confidence": 0.9511736086074342
+    },
+    "before_emnist_acc": 0.901,
+    "after_emnist_acc": 0.8846
+  },
+  {
+    "timestamp": "2026-12-10T01:02:08",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 48,
+    "epochs": 6,
+    "elapsed_sec": 1.6,
+    "before_feedback": {
+      "correct": 9,
+      "total": 48,
+      "accuracy": 0.1875,
+      "avg_true_confidence": 0.14221242470678894
+    },
+    "after_feedback": {
+      "correct": 47,
+      "total": 48,
+      "accuracy": 0.9791666666666666,
+      "avg_true_confidence": 0.955264788120985
+    },
+    "before_emnist_acc": 0.9058,
+    "after_emnist_acc": 0.8904
+  },
+  {
+    "timestamp": "2026-12-10T01:02:13",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 48,
+    "epochs": 6,
+    "elapsed_sec": 1.6,
+    "before_feedback": {
+      "correct": 47,
+      "total": 48,
+      "accuracy": 0.9791666666666666,
+      "avg_true_confidence": 0.955264788120985
+    },
+    "after_feedback": {
+      "correct": 47,
+      "total": 48,
+      "accuracy": 0.9791666666666666,
+      "avg_true_confidence": 0.9686549436300993
+    },
+    "before_emnist_acc": 0.8904,
+    "after_emnist_acc": 0.8808
+  },
+  {
+    "timestamp": "2026-12-10T01:02:50",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 56,
+    "epochs": 6,
+    "elapsed_sec": 1.7,
+    "before_feedback": {
+      "correct": 9,
+      "total": 56,
+      "accuracy": 0.16071428571428573,
+      "avg_true_confidence": 0.1752858030723863
+    },
+    "after_feedback": {
+      "correct": 55,
+      "total": 56,
+      "accuracy": 0.9821428571428571,
+      "avg_true_confidence": 0.9591733877147947
+    },
+    "before_emnist_acc": 0.9077,
+    "after_emnist_acc": 0.8933
+  },
+  {
+    "timestamp": "2026-12-10T01:03:20",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 64,
+    "epochs": 6,
+    "elapsed_sec": 1.8,
+    "before_feedback": {
+      "correct": 14,
+      "total": 64,
+      "accuracy": 0.21875,
+      "avg_true_confidence": 0.225781382224568
+    },
+    "after_feedback": {
+      "correct": 63,
+      "total": 64,
+      "accuracy": 0.984375,
+      "avg_true_confidence": 0.9626513640396297
+    },
+    "before_emnist_acc": 0.9077,
+    "after_emnist_acc": 0.8971
+  },
+  {
+    "timestamp": "2026-12-10T01:03:38",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 72,
+    "epochs": 6,
+    "elapsed_sec": 1.9,
+    "before_feedback": {
+      "correct": 71,
+      "total": 72,
+      "accuracy": 0.9861111111111112,
+      "avg_true_confidence": 0.9657447482976649
+    },
+    "after_feedback": {
+      "correct": 71,
+      "total": 72,
+      "accuracy": 0.9861111111111112,
+      "avg_true_confidence": 0.9804825083249145
+    },
+    "before_emnist_acc": 0.8971,
+    "after_emnist_acc": 0.8962
+  },
+  {
+    "timestamp": "2026-12-10T01:04:09",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 75,
+    "epochs": 6,
+    "elapsed_sec": 1.8,
+    "before_feedback": {
+      "correct": 20,
+      "total": 75,
+      "accuracy": 0.26666666666666666,
+      "avg_true_confidence": 0.2671813228544003
+    },
+    "after_feedback": {
+      "correct": 71,
+      "total": 75,
+      "accuracy": 0.9466666666666667,
+      "avg_true_confidence": 0.9148443013429641
+    },
+    "before_emnist_acc": 0.9115,
+    "after_emnist_acc": 0.9029
+  },
+  {
+    "timestamp": "2026-12-10T01:04:51",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 83,
+    "epochs": 6,
+    "elapsed_sec": 1.8,
+    "before_feedback": {
+      "correct": 25,
+      "total": 83,
+      "accuracy": 0.30120481927710846,
+      "avg_true_confidence": 0.3012018418069284
+    },
+    "after_feedback": {
+      "correct": 79,
+      "total": 83,
+      "accuracy": 0.9518072289156626,
+      "avg_true_confidence": 0.9229925247021469
+    },
+    "before_emnist_acc": 0.9173,
+    "after_emnist_acc": 0.9087
+  },
+  {
+    "timestamp": "2026-12-10T01:05:14",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 91,
+    "epochs": 6,
+    "elapsed_sec": 1.9,
+    "before_feedback": {
+      "correct": 29,
+      "total": 91,
+      "accuracy": 0.31868131868131866,
+      "avg_true_confidence": 0.3144898216010156
+    },
+    "after_feedback": {
+      "correct": 87,
+      "total": 91,
+      "accuracy": 0.9560439560439561,
+      "avg_true_confidence": 0.9306906152639415
+    },
+    "before_emnist_acc": 0.9135,
+    "after_emnist_acc": 0.9087
+  },
+  {
+    "timestamp": "2026-12-10T01:05:50",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 93,
+    "epochs": 6,
+    "elapsed_sec": 2.1,
+    "before_feedback": {
+      "correct": 87,
+      "total": 93,
+      "accuracy": 0.9354838709677419,
+      "avg_true_confidence": 0.9120072090337353
+    },
+    "after_feedback": {
+      "correct": 89,
+      "total": 93,
+      "accuracy": 0.956989247311828,
+      "avg_true_confidence": 0.9287117053904841
+    },
+    "before_emnist_acc": 0.9087,
+    "after_emnist_acc": 0.8981
+  },
+  {
+    "timestamp": "2026-12-10T01:06:02",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 100,
+    "epochs": 6,
+    "elapsed_sec": 2.1,
+    "before_feedback": {
+      "correct": 95,
+      "total": 100,
+      "accuracy": 0.95,
+      "avg_true_confidence": 0.9232379403710366
+    },
+    "after_feedback": {
+      "correct": 96,
+      "total": 100,
+      "accuracy": 0.96,
+      "avg_true_confidence": 0.9389238715171814
+    },
+    "before_emnist_acc": 0.8981,
+    "after_emnist_acc": 0.8962
+  },
+  {
+    "timestamp": "2026-12-10T01:06:17",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 101,
+    "epochs": 6,
+    "elapsed_sec": 2.0,
+    "before_feedback": {
+      "correct": 96,
+      "total": 101,
+      "accuracy": 0.9504950495049505,
+      "avg_true_confidence": 0.9297540033660313
+    },
+    "after_feedback": {
+      "correct": 96,
+      "total": 101,
+      "accuracy": 0.9504950495049505,
+      "avg_true_confidence": 0.9295046782434577
+    },
+    "before_emnist_acc": 0.8962,
+    "after_emnist_acc": 0.8904
+  },
+  {
+    "timestamp": "2026-12-10T23:51:49",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 108,
+    "epochs": 6,
+    "elapsed_sec": 3.6,
+    "before_feedback": {
+      "correct": 44,
+      "total": 108,
+      "accuracy": 0.4074074074074074,
+      "avg_true_confidence": 0.40278414830983683
+    },
+    "after_feedback": {
+      "correct": 103,
+      "total": 108,
+      "accuracy": 0.9537037037037037,
+      "avg_true_confidence": 0.9267826775709788
+    },
+    "before_emnist_acc": 0.9519,
+    "after_emnist_acc": 0.9548
+  },
+  {
+    "timestamp": "2026-12-10T23:52:06",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 115,
+    "epochs": 6,
+    "elapsed_sec": 3.0,
+    "before_feedback": {
+      "correct": 110,
+      "total": 115,
+      "accuracy": 0.9565217391304348,
+      "avg_true_confidence": 0.9309361328249393
+    },
+    "after_feedback": {
+      "correct": 110,
+      "total": 115,
+      "accuracy": 0.9565217391304348,
+      "avg_true_confidence": 0.9368815713602564
+    },
+    "before_emnist_acc": 0.9548,
+    "after_emnist_acc": 0.95
+  },
+  {
+    "timestamp": "2026-12-10T23:52:13",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 115,
+    "epochs": 6,
+    "elapsed_sec": 2.9,
+    "before_feedback": {
+      "correct": 110,
+      "total": 115,
+      "accuracy": 0.9565217391304348,
+      "avg_true_confidence": 0.9368815713602564
+    },
+    "after_feedback": {
+      "correct": 110,
+      "total": 115,
+      "accuracy": 0.9565217391304348,
+      "avg_true_confidence": 0.9421750846116439
+    },
+    "before_emnist_acc": 0.95,
+    "after_emnist_acc": 0.95
+  },
+  {
+    "timestamp": "2026-12-10T23:53:37",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 127,
+    "epochs": 6,
+    "elapsed_sec": 3.2,
+    "before_feedback": {
+      "correct": 119,
+      "total": 127,
+      "accuracy": 0.937007874015748,
+      "avg_true_confidence": 0.9219370973294172
+    },
+    "after_feedback": {
+      "correct": 122,
+      "total": 127,
+      "accuracy": 0.9606299212598425,
+      "avg_true_confidence": 0.9473708532457277
+    },
+    "before_emnist_acc": 0.95,
+    "after_emnist_acc": 0.9375
+  },
+  {
+    "timestamp": "2026-12-10T23:54:04",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 139,
+    "epochs": 6,
+    "elapsed_sec": 3.4,
+    "before_feedback": {
+      "correct": 134,
+      "total": 139,
+      "accuracy": 0.9640287769784173,
+      "avg_true_confidence": 0.9515192176369455
+    },
+    "after_feedback": {
+      "correct": 134,
+      "total": 139,
+      "accuracy": 0.9640287769784173,
+      "avg_true_confidence": 0.9453129235574668
+    },
+    "before_emnist_acc": 0.9375,
+    "after_emnist_acc": 0.9288
+  },
+  {
+    "timestamp": "2026-12-10T23:54:35",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 140,
+    "epochs": 6,
+    "elapsed_sec": 3.3,
+    "before_feedback": {
+      "correct": 134,
+      "total": 140,
+      "accuracy": 0.9571428571428572,
+      "avg_true_confidence": 0.941205594688654
+    },
+    "after_feedback": {
+      "correct": 135,
+      "total": 140,
+      "accuracy": 0.9642857142857143,
+      "avg_true_confidence": 0.944819598538535
+    },
+    "before_emnist_acc": 0.9288,
+    "after_emnist_acc": 0.9356
+  },
+  {
+    "timestamp": "2026-12-10T23:54:57",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 142,
+    "epochs": 6,
+    "elapsed_sec": 3.4,
+    "before_feedback": {
+      "correct": 135,
+      "total": 142,
+      "accuracy": 0.9507042253521126,
+      "avg_true_confidence": 0.9324262263909192
+    },
+    "after_feedback": {
+      "correct": 137,
+      "total": 142,
+      "accuracy": 0.9647887323943662,
+      "avg_true_confidence": 0.952493290875999
+    },
+    "before_emnist_acc": 0.9356,
+    "after_emnist_acc": 0.9356
+  },
+  {
+    "timestamp": "2026-12-10T23:55:06",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 142,
+    "epochs": 6,
+    "elapsed_sec": 3.3,
+    "before_feedback": {
+      "correct": 137,
+      "total": 142,
+      "accuracy": 0.9647887323943662,
+      "avg_true_confidence": 0.952493290875999
+    },
+    "after_feedback": {
+      "correct": 137,
+      "total": 142,
+      "accuracy": 0.9647887323943662,
+      "avg_true_confidence": 0.9470477943689051
+    },
+    "before_emnist_acc": 0.9356,
+    "after_emnist_acc": 0.9231
+  },
+  {
+    "timestamp": "2026-12-10T23:55:42",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 149,
+    "epochs": 6,
+    "elapsed_sec": 2.2,
+    "before_feedback": {
+      "correct": 74,
+      "total": 149,
+      "accuracy": 0.4966442953020134,
+      "avg_true_confidence": 0.4786380385431286
+    },
+    "after_feedback": {
+      "correct": 144,
+      "total": 149,
+      "accuracy": 0.9664429530201343,
+      "avg_true_confidence": 0.9465993403288342
+    },
+    "before_emnist_acc": 0.9183,
+    "after_emnist_acc": 0.9077
+  },
+  {
+    "timestamp": "2026-12-11T00:02:27",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 154,
+    "epochs": 6,
+    "elapsed_sec": 3.3,
+    "before_feedback": {
+      "correct": 149,
+      "total": 154,
+      "accuracy": 0.9675324675324676,
+      "avg_true_confidence": 0.9492064993102829
+    },
+    "after_feedback": {
+      "correct": 149,
+      "total": 154,
+      "accuracy": 0.9675324675324676,
+      "avg_true_confidence": 0.954097383691893
+    },
+    "before_emnist_acc": 0.9231,
+    "after_emnist_acc": 0.9279
+  },
+  {
+    "timestamp": "2026-12-11T00:02:44",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 159,
+    "epochs": 6,
+    "elapsed_sec": 3.5,
+    "before_feedback": {
+      "correct": 154,
+      "total": 159,
+      "accuracy": 0.9685534591194969,
+      "avg_true_confidence": 0.9555388165157546
+    },
+    "after_feedback": {
+      "correct": 154,
+      "total": 159,
+      "accuracy": 0.9685534591194969,
+      "avg_true_confidence": 0.9561956605446413
+    },
+    "before_emnist_acc": 0.9279,
+    "after_emnist_acc": 0.9231
+  },
+  {
+    "timestamp": "2026-12-11T00:03:16",
+    "model_type": "cnn",
+    "model_label": "Red Convolucional (CNN)",
+    "feedback_count": 167,
+    "epochs": 6,
+    "elapsed_sec": 3.4,
+    "before_feedback": {
+      "correct": 161,
+      "total": 167,
+      "accuracy": 0.9640718562874252,
+      "avg_true_confidence": 0.9512170766909679
+    },
+    "after_feedback": {
+      "correct": 162,
+      "total": 167,
+      "accuracy": 0.9700598802395209,
+      "avg_true_confidence": 0.9596169865773824
+    },
+    "before_emnist_acc": 0.9231,
+    "after_emnist_acc": 0.924
+  },
+  {
+    "timestamp": "2026-12-11T00:03:30",
+    "model_type": "mlp",
+    "model_label": "Perceptrón Multicapa (MLP)",
+    "feedback_count": 167,
+    "epochs": 6,
+    "elapsed_sec": 2.4,
+    "before_feedback": {
+      "correct": 161,
+      "total": 167,
+      "accuracy": 0.9640718562874252,
+      "avg_true_confidence": 0.9436691458264511
+    },
+    "after_feedback": {
+      "correct": 162,
+      "total": 167,
+      "accuracy": 0.9700598802395209,
+      "avg_true_confidence": 0.9585496923122221
+    },
+    "before_emnist_acc": 0.9077,
+    "after_emnist_acc": 0.901
+  }
+]
